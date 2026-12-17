@@ -62,6 +62,55 @@
     if(!tickBuffer){var data=tick(ctx.sampleRate);tickBuffer=ctx.createBuffer(1,data.length,ctx.sampleRate);tickBuffer.getChannelData(0).set(data);}
     return tickBuffer;
   }
+  /* Holds the one audio context of the app. iOS can leave a context dead after the app was in the
+     background, the screen was locked or a call came in: it then stays silent however often it is
+     resumed, until the app is restarted. Such a context is thrown away and a new one is made. */
+  var PATIENCE=300; // ms a context gets to start running, or to move its clock on
+  function keeper(create,now,replaced){
+    var current=null,stale=false,asked=null,seen=null;
+    function dead(){
+      if(stale||current.state==='closed'||current.state==='interrupted')return true;
+      if(current.state!=='running')return asked!==null&&now()-asked>PATIENCE;
+      // It says it is running, but its clock stands still.
+      return !!seen&&now()-seen.at>PATIENCE&&current.currentTime===seen.time;
+    }
+    return {
+      get:function(){
+        if(current&&dead()){
+          try{var closing=current.close();if(closing&&closing.catch)closing.catch(function(){});}catch(e){}
+          current=null;
+        }
+        if(!current){current=create();stale=false;asked=null;seen=null;if(replaced)replaced(current);}
+        if(current.state==='running'){asked=null;if(!seen||current.currentTime!==seen.time)seen={at:now(),time:current.currentTime};}
+        else{seen=null;if(asked===null)asked=now();var resumed=current.resume();if(resumed&&resumed.catch)resumed.catch(function(){});}
+        return current;
+      },
+      // Call when the app goes into the background.
+      leave:function(){if(current)stale=true;},
+      // Only wakes a context that already exists: a tap alone must not switch sound on.
+      touch:function(){if(current)this.get();}
+    };
+  }
+  var audio=keeper(function(){
+    var AC=global.AudioContext||global.webkitAudioContext;
+    return new AC();
+  },function(){return Date.now();},function(made){
+    ctx=made;tickBuffer=null;
+    // A decoding that the old context never finished must not block the new one.
+    if(Object.keys(buffers).length!==SAMPLES.length)loading=null;
+  });
+  function context(){
+    if(!(global.AudioContext||global.webkitAudioContext))return null;
+    // Safari 16.4+: listening examples also sound while the silent switch is on.
+    if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';
+    return audio.get();
+  }
+  if(global.document&&global.document.addEventListener){
+    global.document.addEventListener('visibilitychange',function(){if(global.document.hidden)audio.leave();});
+    global.addEventListener('pagehide',function(){audio.leave();});
+    // Waking has to happen inside a tap; games play their sounds outside of one.
+    ['touchend','click','keydown'].forEach(function(type){global.document.addEventListener(type,function(){audio.touch();},true);});
+  }
   var ctx=null,playing=[],buffers={},files=null,loading=null,turn=0;
   // The files are fetched when the app starts; they can only be decoded once there is a context.
   function fetchFiles(){
@@ -105,14 +154,8 @@
     });
   }
   function play(spec){
-    var AC=global.AudioContext||global.webkitAudioContext;
-    if(!AC)return 0;
-    // Safari 16.4+: listening examples also sound while the silent switch is on.
-    if(global.navigator&&global.navigator.audioSession)global.navigator.audioSession.type='playback';
-    if(!ctx){ctx=new AC();tickBuffer=null;}
-    // iOS starts suspended; play() is only called from a tap.
-    if(ctx.state!=='running')ctx.resume();
     stop();
+    if(!context())return 0;
     var notes=plan(spec),mine=turn;
     if(Object.keys(buffers).length===SAMPLES.length)schedule(notes);
     // First tap before the recordings are ready: play as soon as they are, unless something else was asked for.
@@ -120,6 +163,6 @@
     return notes.reduce(function(end,n){return Math.max(end,n.at+n.length);},0);
   }
   if(global.document&&global.fetch)fetchFiles();
-  var api={tick:tick,GAIN:GAIN,SAMPLES:SAMPLES,sampleFor:sampleFor,frequency:frequency,plan:plan,play:play,stop:stop};
+  var api={context:context,keeper:keeper,tick:tick,GAIN:GAIN,SAMPLES:SAMPLES,sampleFor:sampleFor,frequency:frequency,plan:plan,play:play,stop:stop};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else global.MusikSound=api;
 })(typeof window!=='undefined'?window:this);

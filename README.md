@@ -89,7 +89,7 @@ Vanilla JavaScript, HTML, CSS, SVG; kein Framework, kein Build.
 |---|---|
 | `content.js` | 10 Themen, 196 Fragen, Merkhilfen |
 | `notes.js` | Notenschrift als SVG: Schlüssel, Noten, Pausen, Taktraster, Dynamik |
-| `sound.js` | Hörbeispiele mit Web Audio und Klavieraufnahmen |
+| `sound.js` | Hörbeispiele mit Web Audio und Klavieraufnahmen; hält den Tonkanal und baut ihn neu auf, wenn iOS ihn stillgelegt hat (nach Hintergrund, Sperre, Anruf) |
 | `quellen.html` | Quellen, Lizenzen und Datenschutzhinweis |
 | `sounds/` | fünf Klavieraufnahmen mit Lizenzhinweis |
 | `art.js` | Symbole |
