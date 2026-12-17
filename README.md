@@ -4,7 +4,7 @@
 |---|---|
 | Stand | Version 5 (`ml-5`): Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
 | Letzte Änderung | 17.12.2026 |
-| Betrieb | Webserver im Heimnetz (z. B. Raspberry Pi) unter `/musiclearn/` |
+| Betrieb | GitHub Pages (<https://daheik.github.io/musicLearn/>, ohne Geräte-Abgleich) oder Webserver im Heimnetz unter `/musiclearn/` |
 
 ## Kurz gesagt
 

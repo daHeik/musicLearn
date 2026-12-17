@@ -1,0 +1,63 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+# A re-run keeps artifacts from previous attempts of the same workflow run.
+# Upload and deploy must agree on a name unique to this attempt.
+env:
+  PAGES_ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v7
+      - name: Tests ausführen
+        run: |
+          for t in tests/*.test.js; do node "$t" || exit 1; done
+          python3 tests/sync-server.test.py
+      # Only what the app loads: no tests, notes or agent instructions.
+      - name: App-Dateien zusammenstellen
+        run: |
+          mkdir _site
+          cp -R ./*.html *.js *.css icons.svg app-icon.svg manifest.json icon-192.png icon-512.png LICENSE arcade sounds _site/
+      - name: Pages konfigurieren
+        uses: actions/configure-pages@v6
+      - name: Statische Dateien paketieren
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
+          path: _site
+      # Right after the upload GitHub sometimes does not list the artifact yet
+      # ("No artifacts named ... were found"). Wait and try once more.
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+      - name: Vor dem zweiten Versuch warten
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Veröffentlichung wiederholen
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
