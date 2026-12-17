@@ -8,7 +8,6 @@
   var GAME_MAX_ATTEMPTS=3;
   var root,state,loadFailed=false,staleData=false;
   // How long the last correction was on screen; it counts as learning time of the next answer.
-  var answeredAt=0,pendingDwell=0;
   // The daily prize of the snack bar would be play time without learning, so there is none here.
   if(window.Kiosk)window.Kiosk.LEVELS.hard.prize=0;
   var current=null,questionStartTime=0,activeTest=null,currentTopic=null;
@@ -34,7 +33,7 @@
     profile:{id:function(){return root.activeProfileId;},reward:function(){return state.reward;},save:function(){saveState();},
       themeColor:function(){return ACCENT_THEMES[state.config.accentTheme].primary;}},
     ui:{el:el,text:text,showScreen:showScreen,home:renderHome,chooseGame:openRewardGameChoice,openModal:openModal,closeModal:closeModal,
-      confetti:launchConfetti,clearConfetti:clearConfetti,soundPinball:playPinballSound,soundCorrect:playCorrectSound,soundWrong:playWrongSound,soundFanfare:playFanfareSound,iconHref:'icons.svg?v=ml-6'}
+      confetti:launchConfetti,clearConfetti:clearConfetti,soundPinball:playPinballSound,soundCorrect:playCorrectSound,soundWrong:playWrongSound,soundFanfare:playFanfareSound,iconHref:'icons.svg?v=ml-7'}
   };
   var GAME_SCREENS=['screen-game','screen-flappy','screen-tower','screen-gravity','screen-brick','screen-snake','screen-snow','screen-runner','screen-doodle','screen-tiles','screen-maze','screen-asteroid','screen-golf','screen-grab','screen-pinball','screen-merge','screen-harbor','screen-frog','screen-chicken','screen-kiosk'];
 
@@ -42,7 +41,7 @@
   function makeIcon(name){
     var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
     svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
-    use.setAttribute('href','icons.svg?v=ml-6#'+name);svg.appendChild(use);return svg;
+    use.setAttribute('href','icons.svg?v=ml-7#'+name);svg.appendChild(use);return svg;
   }
   function iconLabel(node,value,name){node.textContent='';node.appendChild(makeIcon(name));node.appendChild(document.createTextNode(' '+value));}
   function text(id,value){if(id==='startBtn')el('startBtnLabel').textContent=value;else el(id).textContent=value;}
@@ -431,10 +430,12 @@
     if(activeTest){
       activeTest.outcomes.push({id:q.id,correct:correct,values:values||[]});
       if(correct)recordAnswer(q.id,true,elapsed,day,'write',{skipRound:true});
+      // A wrong answer in the test does not set the question back, but it is counted. Skipping earns no time.
+      else recordMiss(graded?C.learnSeconds(false,elapsed):0,day);
       saveState();nextTest();return;
     }
     recordAnswer(q.id,correct,elapsed,day,current.direction);
-    saveState();answeredAt=Date.now();
+    saveState();
     var feedback=el('feedbackText');
     feedback.textContent=correct?['Richtig!','Super!','Genau!','Spitze!'][Math.floor(Math.random()*4)]:'Noch nicht ganz.';
     feedback.className='feedback '+(correct?'good':'bad');
@@ -477,7 +478,6 @@
   function nextQuestion(){
     if(Date.now()<lockedUntil||!current||!current.done)return;
     var round=state.today;if(!round){renderHome();return;}
-    pendingDwell=answeredAt?Date.now()-answeredAt:0;answeredAt=0;
     current=null;round.index++;saveState();
     if(round.index>=round.queue.length)finishRound();else renderQuestion();
     lockTaps(MOVE_LOCK_MS);
@@ -581,7 +581,7 @@
   function renderStatistics(){
     var day=todayStr(),today=state.history[day]||{correct:0,wrong:0},week=0,total=0;
     Object.keys(state.history).forEach(function(date){var item=state.history[date],count=item.correct+item.wrong;total+=count;if(date>=C.addDays(day,-6)&&date<=day)week+=count;});
-    text('statToday',today.correct+today.wrong);text('statWeek',week);text('statTotal',total);text('statGames',state.reward.gamesPlayed||0);
+    text('statTime',duration(today.seconds||0));text('statRight',today.correct);text('statWrong',today.wrong);text('statWeek',week);text('statTotal',total);text('statGames',state.reward.gamesPlayed||0);
     var since=state.reward.gamesTrackedSince||day;text('statGamesSince','Erfasst seit '+since.slice(8,10)+'.'+since.slice(5,7)+'.'+since.slice(0,4));
     renderTopicStatistics(el('topicStatistics'));showScreen(el('screen-statistics'));
   }
@@ -1005,11 +1005,16 @@
 
   function recordAnswer(id,correct,elapsed,day,direction,options){
     elapsed=Math.max(0,Math.min(86400000,Math.round(elapsed)));
-    var learn=C.learnSeconds(correct,elapsed,pendingDwell);pendingDwell=0;
+    var learn=C.learnSeconds(correct,elapsed);
     var gained=C.result(state,id,correct,elapsed,day,direction,Object.assign({learn:learn},options));
     if(syncClient&&syncClient.push(root.activeProfileId,{type:'answer',card:id,correct:!!correct,elapsed:elapsed,learn:learn,day:day,direction:direction}))return 0;
     return gained;
   }
+  function recordMiss(learn,day){
+    C.miss(state,day,learn);
+    if(syncClient)syncClient.push(root.activeProfileId,{type:'miss',learn:learn,day:day});
+  }
+  function duration(seconds){var m=Math.floor(seconds/60);return (m?m+' Min. ':'')+seconds%60+' Sek.';}
   function scheduleSync(){
     if(!syncClient||syncTimer)return;
     syncTimer=setTimeout(function(){syncTimer=null;syncAll();},500);

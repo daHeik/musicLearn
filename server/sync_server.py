@@ -42,6 +42,10 @@ def validate_event(e):
     if kind=='answer':
         if not re.fullmatch(r'[A-Za-z0-9_-]{1,150}',str(e.get('card',''))) or type(e.get('correct')) is not bool or not integer(e.get('elapsed'),0,86400000) or not valid_day(e.get('day')) or not integer(e.get('learn'),0,60) or e.get('direction') not in ['mc','write']:
             raise ValueError('Ungültige Antwort.')
+    elif kind=='miss':
+        # A wrong or skipped answer in the test: it counts for the day and its learning time.
+        if not valid_day(e.get('day')) or not integer(e.get('learn'),0,60):
+            raise ValueError('Ungültige Lernzeit.')
     elif kind=='complete':
         if not valid_day(e.get('day')) or not isinstance(e.get('sticker'),str) or len(e['sticker'])>20:
             raise ValueError('Ungültiger Rundenabschluss.')
@@ -149,7 +153,7 @@ class Store:
                             if duplicate['group_id']!=device['group_id'] or json.loads(duplicate['body'])!=e:raise ValueError('Ereignis-ID bereits anders verwendet.')
                             continue
                         group=db.execute('SELECT * FROM groups WHERE id=?',(device['group_id'],)).fetchone()
-                        if e['type']=='answer':
+                        if e['type'] in ('answer','miss'):
                             correct=group['correct']+e['learn'];delta=max(0,correct//(group['every']*60)-group['earned'])
                             db.execute('UPDATE groups SET correct=?,earned=earned+?,pool=pool+? WHERE id=?',(correct,delta,delta,device['group_id']))
                         elif e['type']=='config' and 'rewardEvery' in e['changes']:

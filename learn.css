@@ -196,3 +196,4 @@ body.short-view #screen-question.active>.q-layout{padding-top:4px;}
 /* No free games: the snack bar pays no prize in this app. */
 #kioskPrize{display:none;}
 #screen-question.has-picture .question-picture .note-card .score{max-height:24vh;}
+.statistic-time{grid-column:1/-1;}

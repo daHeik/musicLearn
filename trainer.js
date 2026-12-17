@@ -16,14 +16,24 @@
   function addDays(day,n){var d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return d.toLocaleDateString('sv');}
   function clamp(value,min,max,fallback){var n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):fallback;}
   var ONE_LEVEL_FROM='2026-12-17';
-  /* Games are earned with learning time: by default 10 minutes buy one game of 3 minutes.
-     config.rewardEvery is the number of minutes per game, reward.learnedSeconds the time so far.
-     Time per question is capped, so leaving it open does not help, and a quick wrong tap counts nothing.
-     dwell is the time the previous correction stayed on screen. */
-  function learnSeconds(correct,elapsed,dwell){
+  /* Learning time: what counts for the statistics and for the games. Only answered tasks count,
+     each with the time from showing it to the answer, at most TASK_SECONDS. A wrong answer
+     given within 3 s is guessing and counts nothing.
+     config.rewardEvery is the number of minutes per game, reward.learnedSeconds the time so far. */
+  var TASK_SECONDS=20;
+  function learnSeconds(correct,elapsed){
     if(!correct&&elapsed<3000)return 0;
-    return Math.round((Math.max(0,Math.min(elapsed,correct?45000:20000))+Math.max(0,Math.min(dwell||0,15000)))/1000);
+    return Math.round(Math.max(0,Math.min(elapsed,TASK_SECONDS*1000))/1000);
   }
+  // Adds learning time to a day and to the reward, without touching any question.
+  function study(p,day,seconds){
+    var h=p.history[day]||{correct:0,wrong:0,totalResponseMs:0};h.seconds=(h.seconds||0)+seconds;p.history[day]=h;
+    p.reward.learnedSeconds=(p.reward.learnedSeconds||0)+seconds;
+    var delta=Math.max(0,earnedGames(p)-p.reward.totalEarned);p.reward.availablePlays+=delta;p.reward.totalEarned+=delta;
+    return delta;
+  }
+  // A wrong or skipped answer in the test: counted for the day, the question keeps its level.
+  function miss(p,day,seconds){var gained=study(p,day,seconds);p.history[day].wrong++;return gained;}
   function earnedGames(p){return Math.floor((p.reward.learnedSeconds||0)/(p.config.rewardEvery*60));}
   function secondsToNextGame(p){var every=p.config.rewardEvery*60;return every-((p.reward.learnedSeconds||0)%every);}
   function record(day){return {box:0,seen:false,dueDate:day,correctCount:0,wrongCount:0,correctStreak:0,totalResponseMs:0,attempts:0,recentResults:'',lastPracticedDate:null,correctDays:[]};}
@@ -216,8 +226,7 @@
       else{r.box=Math.min(7,r.box+1);r.correctStreak=0;if(day>=ONE_LEVEL_FROM)r.leveledOn=day;}}}
     else{r.wrongCount++;r.correctStreak=0;r.box=Math.max(0,r.box-2);h.wrong++;}
     r.dueDate=addDays(day,INTERVALS[r.box]);records[id]=r;p.history[day]=h;
-    p.reward.learnedSeconds=(p.reward.learnedSeconds||0)+(options&&options.learn!==undefined?options.learn:learnSeconds(correct,elapsed));
-    var earned=earnedGames(p),delta=Math.max(0,earned-p.reward.totalEarned);p.reward.availablePlays+=delta;p.reward.totalEarned+=delta;
+    var delta=study(p,day,options&&options.learn!==undefined?options.learn:learnSeconds(correct,elapsed));
     var session=p.today;
     if(session&&!session.finished&&!(options&&options.skipRound)){
       session.outcomes.push({id:id,direction:direction,correct:!!correct});
@@ -283,7 +292,7 @@
       });
       });
       p.testResults=checkedTestResults(source.testResults);
-      p.history={};Object.keys(source.history||{}).forEach(function(day){var h=source.history[day];if(!/^\d{4}-\d{2}-\d{2}$/.test(day) || !h || !['correct','wrong','totalResponseMs'].every(function(k){return Number.isFinite(h[k]) && h[k]>=0;}))throw new Error('Ungültige Tagesstatistik.');p.history[day]={correct:h.correct,wrong:h.wrong,totalResponseMs:h.totalResponseMs};});
+      p.history={};Object.keys(source.history||{}).forEach(function(day){var h=source.history[day];if(!/^\d{4}-\d{2}-\d{2}$/.test(day) || !h || !['correct','wrong','totalResponseMs'].every(function(k){return Number.isFinite(h[k]) && h[k]>=0;}))throw new Error('Ungültige Tagesstatistik.');p.history[day]={correct:h.correct,wrong:h.wrong,totalResponseMs:h.totalResponseMs};if(Number.isFinite(h.seconds)&&h.seconds>0)p.history[day].seconds=h.seconds;});
       p.stickers=Array.isArray(source.stickers)?source.stickers.filter(function(s){return s && STICKERS.indexOf(s.emoji)!==-1 && /^\d{4}-\d{2}-\d{2}$/.test(s.date);}).map(function(s){return {emoji:s.emoji,date:s.date};}):[];
       p.badges=Array.isArray(source.badges)?source.badges.filter(function(n){return [3,7,14,30,60,100].indexOf(n)!==-1;}):[];p.streak=clamp(source.streak,0,99999,0);p.lastCompletedDate=/^\d{4}-\d{2}-\d{2}$/.test(source.lastCompletedDate||'')?source.lastCompletedDate:null;
       var reward=source.reward||{};Object.keys(p.reward).forEach(function(k){if(k!=='gamesTrackedSince'&&k!=='kioskWonDay'&&k!=='pinballTable'&&!(k in ARCADE_BOARDS)&&k!=='frogLeaderboard'&&k!=='chickenLeaderboard'&&k!=='bestChickenScore')p.reward[k]=clamp(reward[k],0,10000000,0);});p.reward.frogLeaderboard=Frog.topFive(reward.frogLeaderboard);Object.keys(ARCADE_BOARDS).forEach(function(k){p.reward[k]=arcadeTopFive(reward[k],ARCADE_BOARDS[k]);});p.reward.pinballTable=Records.pinTable(reward.pinballTable);p.reward.kioskWonDay=Records.wonDay(reward.kioskWonDay);p.reward.chickenLeaderboard=Chicken.topFive(reward.chickenLeaderboard);p.reward.bestChickenScore=Number.isSafeInteger(reward.bestChickenScore)?reward.bestChickenScore:(p.reward.chickenLeaderboard.length?p.reward.chickenLeaderboard[0].score:0);p.reward.gamesTrackedSince=/^\d{4}-\d{2}-\d{2}$/.test(reward.gamesTrackedSince||'')?reward.gamesTrackedSince:date();
@@ -292,6 +301,6 @@
     });
     return copy;
   }
-  var api={ARCADE_BOARDS:ARCADE_BOARDS,arcadeTopFive:arcadeTopFive,chickenTopFive:Chicken.topFive,frogTopFive:Frog.topFive,STICKERS:STICKERS,AVATAR_OPTIONS:AVATAR_OPTIONS,avatar:avatar,date:date,addDays:addDays,profile:profile,root:root,normalizeText:normalizeText,matches:matches,align:align,needed:needed,grade:grade,shuffled:shuffled,choices:choices,directionRecords:directionRecords,difficultyScore:difficultyScore,activeTopics:activeTopics,directionFor:directionFor,pool:pool,troubled:troubled,start:start,totalCorrect:totalCorrect,learnSeconds:learnSeconds,earnedGames:earnedGames,secondsToNextGame:secondsToNextGame,result:result,complete:complete,roundSummary:roundSummary,topicProgress:topicProgress,addTestResult:addTestResult,validateRoot:validateRoot};
+  var api={miss:miss,study:study,TASK_SECONDS:TASK_SECONDS,ARCADE_BOARDS:ARCADE_BOARDS,arcadeTopFive:arcadeTopFive,chickenTopFive:Chicken.topFive,frogTopFive:Frog.topFive,STICKERS:STICKERS,AVATAR_OPTIONS:AVATAR_OPTIONS,avatar:avatar,date:date,addDays:addDays,profile:profile,root:root,normalizeText:normalizeText,matches:matches,align:align,needed:needed,grade:grade,shuffled:shuffled,choices:choices,directionRecords:directionRecords,difficultyScore:difficultyScore,activeTopics:activeTopics,directionFor:directionFor,pool:pool,troubled:troubled,start:start,totalCorrect:totalCorrect,learnSeconds:learnSeconds,earnedGames:earnedGames,secondsToNextGame:secondsToNextGame,result:result,complete:complete,roundSummary:roundSummary,topicProgress:topicProgress,addTestResult:addTestResult,validateRoot:validateRoot};
   if(node)module.exports=api;else global.MusikTrainer=api;
 })(typeof window!=='undefined'?window:this);

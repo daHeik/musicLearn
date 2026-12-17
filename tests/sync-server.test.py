@@ -54,6 +54,13 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(pool(3,10,True),start+1)
         with self.assertRaises(ValueError):pool(4,3600,True)
 
+    def test_time_of_wrong_test_answers_counts(self):
+        start=self.store.call('sync',{'reserve':False},self.a['token'])['pool']
+        events=[event(200+n,'miss',day='2026-12-17',learn=60) for n in range(2)]
+        self.assertEqual(self.store.call('sync',{'events':events,'reserve':False},self.a['token'])['pool'],start+1)
+        with self.assertRaises(ValueError):
+            self.store.call('sync',{'events':[event(210,'miss',day='2026-12-17',learn=3600)],'reserve':False},self.a['token'])
+
     def test_game_prize_is_paid_once_a_day_for_all_devices(self):
         # Two devices win on the same day, one of them offline: one prize of three credits.
         start=self.store.call('sync',{'reserve':False,'release':True},self.a['token'])['pool']

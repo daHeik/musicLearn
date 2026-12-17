@@ -8,6 +8,7 @@
     events.forEach(function(wrapped){
       var e=wrapped.event||wrapped;
       if(e.type==='answer')C.result(p,e.card,e.correct,e.elapsed,e.day,e.direction,{learn:e.learn});
+      else if(e.type==='miss')C.miss(p,e.day,e.learn);
       else if(e.type==='config'){
         var old=p.config.rewardEvery;Object.keys(e.changes).forEach(function(k){if(Object.prototype.hasOwnProperty.call(p.config,k))p.config[k]=copy(e.changes[k]);});
         if(old!==p.config.rewardEvery)p.reward.totalEarned=C.earnedGames(p);

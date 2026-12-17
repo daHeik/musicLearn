@@ -101,9 +101,12 @@ console.log('trainer ok');
 (function(){
   var C=require('../trainer.js'),assert=require('node:assert/strict'),p=C.profile();
   assert.equal(p.config.rewardEvery,10);
-  assert.equal(C.learnSeconds(false,2000,15000),0,'guessing counts nothing');
-  assert.equal(C.learnSeconds(true,3600000,3600000),60,'leaving it open is capped');
+  assert.equal(C.learnSeconds(false,2000),0,'guessing counts nothing');
+  assert.equal(C.learnSeconds(true,3600000),20,'leaving it open is capped');
   assert.equal(C.learnSeconds(false,3600000),20);
+  var q=C.profile();C.result(q,'card-a',true,90000,'2027-02-01','mc');C.study(q,'2027-02-01',7);
+  assert.equal(q.history['2027-02-01'].seconds,27);assert.equal(q.reward.learnedSeconds,27);assert.equal(q.history['2027-02-01'].wrong,0);
+  var saved=C.root();saved.profiles.p1=q;assert.equal(C.validateRoot(JSON.parse(JSON.stringify(saved))).profiles.p1.history['2027-02-01'].seconds,27,'kept in the backup');
   for(var i=0;i<39;i++)C.result(p,'card-a',true,15000,'2027-02-01','mc');
   assert.equal(p.reward.availablePlays,0);assert.equal(C.secondsToNextGame(p),15);
   C.result(p,'card-a',true,15000,'2027-02-01','mc');
@@ -141,4 +144,13 @@ console.log('trainer ok');
   assert(!right('pausen-name-w','ganze Note'));
   assert.equal(C.grade(CT.byId['takte-fehlt-ein-h2'],['Viertel'],true).rows[0].solution,'halbe Note');
   console.log('short note names ok');
+})();
+
+// A wrong test answer is counted for the day but leaves the question untouched.
+(function(){
+  var C=require('../trainer.js'),assert=require('node:assert/strict'),p=C.profile();
+  C.miss(p,'2027-02-01',9);C.miss(p,'2027-02-01',0);
+  assert.deepEqual([p.history['2027-02-01'].wrong,p.history['2027-02-01'].correct,p.history['2027-02-01'].seconds],[2,0,9]);
+  assert.equal(p.reward.learnedSeconds,9);assert.deepEqual(p.records,{});
+  console.log('test misses ok');
 })();

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand | Version 6 (`ml-6`): Noten- und Pausennamen auch in Kurzform; Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
+| Stand | Version 7 (`ml-7`): Lernzeit sowie richtige und falsche Antworten des Tages in der Statistik, je Aufgabe höchstens 20 Sekunden; Noten- und Pausennamen auch in Kurzform; Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
 | Letzte Änderung | 17.12.2026 |
 | Betrieb | GitHub Pages (<https://daheik.github.io/musicLearn/>, ohne Geräte-Abgleich) oder Webserver im Heimnetz unter `/musiclearn/` |
 
@@ -46,6 +46,11 @@ Darüber hinaus ergänzt (nicht auf diesen Seiten): Notenlesen im Violinschlüss
 Bei Noten- und Pausennamen genügt die Kurzform („halb“, „Halbe“, „1/2“, „halbe Note“), Groß- und Kleinschreibung
 ist dort egal.
 
+**Lernzeit:** Die Statistik zeigt für den heutigen Tag die Lernzeit aus Üben und Testen sowie die richtigen und
+falschen Antworten. Gezählt werden nur beantwortete
+Aufgaben, je höchstens 20 Sekunden ab dem Erscheinen; eine falsche Antwort unter 3 Sekunden und „Überspringen“ im
+Test zählen nicht. Dieselbe Zeit zählt für die Spiele.
+
 Eine Runde hat höchstens so viele Fragen wie eingestellt (Standard 10). Gleich formulierte Fragen kommen darin
 höchstens zweimal vor (beim Notenlesen, Klavier, Notenwörtern und Takte-Füllen viermal); hat ein Thema wenig
 verschiedene Aufgaben, wird die Runde automatisch kürzer.
@@ -67,12 +72,11 @@ Geräteabgleich funktionieren wie bei Sachunterricht.
 
 Als Lernzeit zählt:
 
-- die Zeit an einer Frage, höchstens 45 s bei richtiger und 20 s bei falscher Antwort,
-- dazu bis zu 15 s für das Anschauen der Lösung davor,
-- nichts, wenn eine falsche Antwort in unter 3 s kam (Raten durch Antippen).
+- beim Üben und im Test die Zeit vom Erscheinen der Frage bis zur Antwort, höchstens 20 s je Aufgabe,
+- nichts, wenn eine falsche Antwort in unter 3 s kam (Raten durch Antippen) oder die Frage übersprungen wurde.
 
-Nicht gezählt werden die Seiten „Lernen“ und falsche Antworten in der Probe. Echte 10 Minuten in der App
-ergeben deshalb eher etwas weniger als 10 gezählte Minuten. Die Startseite zeigt, wie viele Minuten noch fehlen.
+Nicht gezählt werden die Seiten „Lernen“ und das Anschauen der Lösung. Echte 10 Minuten in der App
+ergeben deshalb weniger als 10 gezählte Minuten. Die Startseite zeigt, wie viele Minuten noch fehlen.
 
 Anders als in den anderen Apps gibt es hier **keine Gratis-Spiele**: Die Leckerbude zahlt keinen Tagesgewinn,
 und `?demo=…` funktioniert nur beim Entwickeln am eigenen Rechner (localhost).
