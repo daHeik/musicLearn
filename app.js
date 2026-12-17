@@ -33,7 +33,7 @@
     profile:{id:function(){return root.activeProfileId;},reward:function(){return state.reward;},save:function(){saveState();},
       themeColor:function(){return ACCENT_THEMES[state.config.accentTheme].primary;}},
     ui:{el:el,text:text,showScreen:showScreen,home:renderHome,chooseGame:openRewardGameChoice,openModal:openModal,closeModal:closeModal,
-      confetti:launchConfetti,clearConfetti:clearConfetti,soundPinball:playPinballSound,soundCorrect:playCorrectSound,soundWrong:playWrongSound,soundFanfare:playFanfareSound,iconHref:'icons.svg?v=ml-8'}
+      confetti:launchConfetti,clearConfetti:clearConfetti,soundPinball:playPinballSound,soundCorrect:playCorrectSound,soundWrong:playWrongSound,soundFanfare:playFanfareSound,iconHref:'icons.svg?v=ml-9'}
   };
   var GAME_SCREENS=['screen-game','screen-flappy','screen-tower','screen-gravity','screen-brick','screen-snake','screen-snow','screen-runner','screen-doodle','screen-tiles','screen-maze','screen-asteroid','screen-golf','screen-grab','screen-pinball','screen-merge','screen-harbor','screen-frog','screen-chicken','screen-kiosk'];
 
@@ -41,7 +41,7 @@
   function makeIcon(name){
     var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
     svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
-    use.setAttribute('href','icons.svg?v=ml-8#'+name);svg.appendChild(use);return svg;
+    use.setAttribute('href','icons.svg?v=ml-9#'+name);svg.appendChild(use);return svg;
   }
   function iconLabel(node,value,name){node.textContent='';node.appendChild(makeIcon(name));node.appendChild(document.createTextNode(' '+value));}
   function text(id,value){if(id==='startBtn')el('startBtnLabel').textContent=value;else el(id).textContent=value;}

@@ -16,7 +16,7 @@
   function wonDay(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)?value:'';}
   // Badges in the game list. After a visible change raise rev by one; fresh marks a game that is new.
   // Each profile stores the rev it last played, so the badge disappears with the first paid game.
-  var NEWS={dino:{rev:1},flappy:{rev:1},tower:{rev:1},gravity:{rev:1},brick:{rev:1},snake:{rev:1},doodle:{rev:1},maze:{rev:1},asteroid:{rev:1},pinball:{rev:1},kiosk:{rev:3,fresh:true}};
+  var NEWS={dino:{rev:1},flappy:{rev:1},tower:{rev:1},gravity:{rev:1},brick:{rev:1},snake:{rev:1},doodle:{rev:1},maze:{rev:1},asteroid:{rev:1},grab:{rev:1},pinball:{rev:1},kiosk:{rev:3,fresh:true}};
   function seenKey(kind){return 'seen'+kind.charAt(0).toUpperCase()+kind.slice(1);}
   var SEEN_KEYS=Object.keys(RECORDS).map(seenKey);
   function badge(reward,kind){

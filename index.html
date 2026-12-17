@@ -9,17 +9,17 @@
 <meta name="theme-color" content="#f2f2f7">
 <link rel="manifest" href="manifest.json">
 <title>Musik – Noten lernen</title>
-<link rel="icon" type="image/svg+xml" href="app-icon.svg?v=ml-8">
-<link rel="apple-touch-icon" href="icon-192.png?v=ml-8">
-<link rel="stylesheet" href="styles.css?v=ml-8">
-<link rel="stylesheet" href="learn.css?v=ml-8">
-<link rel="stylesheet" href="arcade/arcade.css?v=ml-8">
+<link rel="icon" type="image/svg+xml" href="app-icon.svg?v=ml-9">
+<link rel="apple-touch-icon" href="icon-192.png?v=ml-9">
+<link rel="stylesheet" href="styles.css?v=ml-9">
+<link rel="stylesheet" href="learn.css?v=ml-9">
+<link rel="stylesheet" href="arcade/arcade.css?v=ml-9">
 </head>
 <body>
 
-<header class="app-bar" id="appBar"><button class="gear-btn app-refresh-btn" id="refreshAppBtn" type="button" title="App aktualisieren" aria-label="App aktualisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#retry"/></svg></button><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite" hidden></p><button class="gear-btn round-back-btn" id="abortSessionBtn" type="button" style="display:none;" title="Runde abbrechen und zurück zur Startseite" aria-label="Runde abbrechen und zurück zur Startseite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#back"/></svg></button><div class="app-tools"><button class="gear-btn" id="gearBtn" title="Admin" aria-label="Admin öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#settings"/></svg><span>Admin</span></button>
+<header class="app-bar" id="appBar"><button class="gear-btn app-refresh-btn" id="refreshAppBtn" type="button" title="App aktualisieren" aria-label="App aktualisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#retry"/></svg></button><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite" hidden></p><button class="gear-btn round-back-btn" id="abortSessionBtn" type="button" style="display:none;" title="Runde abbrechen und zurück zur Startseite" aria-label="Runde abbrechen und zurück zur Startseite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#back"/></svg></button><div class="app-tools"><button class="gear-btn" id="gearBtn" title="Admin" aria-label="Admin öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#settings"/></svg><span>Admin</span></button>
 
-<button class="profile-btn" id="profileBtn" style="display:none;" aria-label="Mein Profil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#user"/></svg></button>
+<button class="profile-btn" id="profileBtn" style="display:none;" aria-label="Mein Profil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#user"/></svg></button>
 
 </div></header>
 <div id="app">
@@ -36,22 +36,22 @@
         <div class="stats-row">
           <div class="stat-pill"><div class="val" id="streakVal">0</div><div class="lbl">Tage Serie</div></div>
           <div class="stat-pill"><div class="val" id="todayVal">0</div><div class="lbl">Heute</div></div>
-        </div></div><div class="learn-options"><button class="scope-button" id="studyScopeBtn"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#cards"/></svg> Lernstoff auswählen</span><strong id="scopeSummary">Alle Themen</strong></button>
+        </div></div><div class="learn-options"><button class="scope-button" id="studyScopeBtn"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#cards"/></svg> Lernstoff auswählen</span><strong id="scopeSummary">Alle Themen</strong></button>
       <div class="direction-picker" role="group" aria-label="Abfrageart der Runde">
         <button type="button" id="mode-mc" aria-pressed="false">Auswählen</button>
         <button type="button" id="mode-write" aria-pressed="false">Schreiben</button>
         <button type="button" id="mode-mixed" aria-pressed="true">Gemischt</button>
       </div>
 </div></div><div><h2 class="section-label">Gezielt üben</h2><div class="home-actions" aria-label="Übungsbereiche">
-        <button class="primary-btn extra-round-btn" id="mistakesBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#retry"/></svg> Schwierige Fragen</span><small class="action-note">Kurze Runde mit deinen Fehlern</small></button>
-        <button class="secondary-btn" id="testModeBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#check"/></svg> Probe</span><small class="action-note">Wie in der Schule – ohne Hilfe</small></button>
+        <button class="primary-btn extra-round-btn" id="mistakesBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#retry"/></svg> Schwierige Fragen</span><small class="action-note">Kurze Runde mit deinen Fehlern</small></button>
+        <button class="secondary-btn" id="testModeBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#check"/></svg> Probe</span><small class="action-note">Wie in der Schule – ohne Hilfe</small></button>
       </div>
 </div></div>
       <h2 class="section-label">Meine Themen</h2>
       <p class="hint">Tippe auf ein Thema: Lernen, Auswählen oder Schreiben.</p>
       <div class="topic-grid" id="topicGrid"></div>
 <p class="reward-note" id="rewardNote"></p>
-<p class="app-version" id="appVersion">Version 8</p><p class="app-version">Klavierklang: Salamander Grand Piano von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) · <a href="quellen.html">Quellen und Lizenzen</a></p><button class="sync-status-link" id="homeSyncBtn" type="button" hidden></button>
+<p class="app-version" id="appVersion">Version 9</p><p class="app-version">Klavierklang: Salamander Grand Piano von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) · <a href="quellen.html">Quellen und Lizenzen</a></p><button class="sync-status-link" id="homeSyncBtn" type="button" hidden></button>
 </div>
     <div class="screen" id="screen-sync">
       <h1>Deine Geräte verbinden</h1>
@@ -115,7 +115,7 @@
       <div id="answerArea"></div>
       <div class="feedback" id="feedbackText" role="status" aria-live="polite"></div>
       <div class="answer-correction" id="answerCorrection" hidden></div>
-      <button class="primary-btn" id="nextQuestionBtn" type="button" hidden>Weiter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#arrow"/></svg></button>
+      <button class="primary-btn" id="nextQuestionBtn" type="button" hidden>Weiter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#arrow"/></svg></button>
       <p class="tap-hint" id="tapHint" hidden>oder tippe irgendwo auf den Bildschirm</p>
       <button class="secondary-btn" id="skipBtn" type="button" hidden>Weiß ich nicht · überspringen</button>
       </div>
@@ -147,14 +147,14 @@
 <div class="statistic"><dt>Gespielte Spiele</dt><dd id="statGames">0</dd><small id="statGamesSince"></small></div>
 </dl><p class="stat-count-note">Gezählt werden beantwortete Abfragen, einschließlich Wiederholungen. Im Test übersprungene Fragen zählen als falsch.</p></div>
 <div><h2 class="section-label">Das hast du erreicht</h2><div class="statistics-links">
-<button class="secondary-btn" id="achievementsBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#award"/></svg><span>Erfolge<small>Deine Lernserie und Abzeichen</small></span><span aria-hidden="true">›</span></button>
-<button class="secondary-btn" id="stickersBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#award"/></svg><span>Meine Sticker<small>Dein Stickeralbum</small></span><span aria-hidden="true">›</span></button>
+<button class="secondary-btn" id="achievementsBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#award"/></svg><span>Erfolge<small>Deine Lernserie und Abzeichen</small></span><span aria-hidden="true">›</span></button>
+<button class="secondary-btn" id="stickersBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#award"/></svg><span>Meine Sticker<small>Dein Stickeralbum</small></span><span aria-hidden="true">›</span></button>
 </div></div></div>
 <section class="page-statistics"><h2 class="section-label">Deine Themen</h2><div id="topicStatistics"></div></section></div>
 <div class="screen" id="screen-achievements"><h1>Erfolge</h1><p class="subtitle" id="achievementSummary"></p><div class="badge-row" id="achievementBadges"></div><button class="secondary-btn" id="achievementsBackBtn">Zur Statistik</button></div>
 
     <div class="screen" id="screen-done">
-      <div class="completion-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#complete"/></svg></div>
+      <div class="completion-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#complete"/></svg></div>
       <h1>Super gemacht!</h1>
       <p class="subtitle" id="doneSubtitle">Du hast alle Aufgaben für heute geschafft.</p>
       <div class="stats-row">
@@ -168,58 +168,58 @@
         </div>
       </div>
       <p class="subtitle" id="doneReward" style="display:none; margin:0 0 20px;"></p>
-      <button class="secondary-btn" id="doneRewardGameBtn" style="display:none;">Belohnungsspiel wählen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#game"/></svg></button>
+      <button class="secondary-btn" id="doneRewardGameBtn" style="display:none;">Belohnungsspiel wählen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#game"/></svg></button>
       <div class="round-review" id="roundReview" hidden><section><h2 id="roundPracticeTitle"></h2><ul id="roundPracticeList"></ul></section></div>
       <button class="primary-btn" id="donePracticeBtn" hidden>Fehler nachüben</button>
-      <button class="primary-btn" id="doneBonusBtn">Noch einmal <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#retry"/></svg></button>
-      <button class="secondary-btn" id="doneHomeBtn">Fertig für heute <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#complete"/></svg></button>
+      <button class="primary-btn" id="doneBonusBtn">Noch einmal <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#retry"/></svg></button>
+      <button class="secondary-btn" id="doneHomeBtn">Fertig für heute <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#complete"/></svg></button>
     </div>
 
     <!-- STICKER ALBUM SCREEN -->
     <div class="screen" id="screen-stickers">
-      <h1>Meine Sticker <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#award"/></svg></h1>
+      <h1>Meine Sticker <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#award"/></svg></h1>
       <p class="subtitle" id="stickerCountLine"></p>
       <div class="badge-row" id="badgeRow"></div>
       <div class="sticker-grid" id="stickerGrid"></div>
-      <button class="secondary-btn" id="stickersBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#home"/></svg></button>
+      <button class="secondary-btn" id="stickersBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#home"/></svg></button>
     </div>
 
     <!-- REWARD GAME CHOICE -->
     <div class="screen" id="screen-game-choice">
-      <h1>Spiele <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#game"/></svg></h1>
+      <h1>Spiele <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#game"/></svg></h1>
       <p class="subtitle">Deine Pause nach dem Lernen.</p><p class="game-availability" id="gameAvailability" role="status"></p><button class="secondary-btn" id="rewardBtn" style="display:none">Belohnungsspiel wählen</button>
       <div class="game-choice-grid">
         <button class="game-choice" id="chooseDinoBtn">
-          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#dino"/></svg></span>Dino-Sprung
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#dino"/></svg></span>Dino-Sprung
           <small>Spring über Hindernisse</small>
         </button>
         <button class="game-choice" id="chooseFlappyBtn">
-          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#bird"/></svg></span>Flattervogel
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#bird"/></svg></span>Flattervogel
           <small>Flieg durch die Röhren</small>
         </button>
         <button class="game-choice" id="chooseTowerBtn">
-          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#tower"/></svg></span>Turmbauer
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#tower"/></svg></span>Turmbauer
           <small>Staple die Bausteine</small>
         </button>
-        <button class="game-choice" id="chooseGravityBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#gravity"/></svg></span>Gravity Run<small>Wechsle zwischen Boden und Decke</small></button>
-        <button class="game-choice" id="chooseBrickBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#brick"/></svg></span>Bricks<small>Räume die Steine mit Ball und Schläger ab</small></button>
-        <button class="game-choice" id="chooseSnakeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#caterpillar"/></svg></span>Cleo<small>Lass deine Regenbogenraupe wachsen</small></button>
-<button class="game-choice" id="chooseDoodleBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#jump"/></svg></span>Wolkenhüpfer<small>Springe immer höher</small></button>
-<button class="game-choice" id="chooseTilesBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#tiles"/></svg></span>2048<small>Zahlen clever kombinieren</small></button>
-<button class="game-choice" id="chooseMazeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#maze"/></svg></span>Käsejagd<small>Käse sammeln, Katzen austricksen</small></button>
-<button class="game-choice" id="chooseAsteroidBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#rocket"/></svg></span>Meteorflug<small>Mit der Rakete durchs All</small></button>
+        <button class="game-choice" id="chooseGravityBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#gravity"/></svg></span>Gravity Run<small>Wechsle zwischen Boden und Decke</small></button>
+        <button class="game-choice" id="chooseBrickBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#brick"/></svg></span>Bricks<small>Räume die Steine mit Ball und Schläger ab</small></button>
+        <button class="game-choice" id="chooseSnakeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#caterpillar"/></svg></span>Cleo<small>Lass deine Regenbogenraupe wachsen</small></button>
+<button class="game-choice" id="chooseDoodleBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#jump"/></svg></span>Wolkenhüpfer<small>Springe immer höher</small></button>
+<button class="game-choice" id="chooseTilesBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#tiles"/></svg></span>2048<small>Zahlen clever kombinieren</small></button>
+<button class="game-choice" id="chooseMazeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#maze"/></svg></span>Käsejagd<small>Käse sammeln, Katzen austricksen</small></button>
+<button class="game-choice" id="chooseAsteroidBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#rocket"/></svg></span>Meteorflug<small>Mit der Rakete durchs All</small></button>
 <button class="game-choice" id="chooseGolfBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mintTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#387f69"/><stop offset="1" stop-color="#214d4b"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mintTile)"/><ellipse cx="31" cy="47" rx="25" ry="10" fill="#284f40"/><path d="M7 43q-3-7 9-10t19-1q10-6 18-2 11 9-2 15-8 3-19 2-19 5-25-4Z" fill="#a7db87"/><path d="M11 43q8 5 19 1t20-3" fill="none" stroke="#7dc17d" stroke-width="2"/><ellipse cx="40" cy="37" rx="6" ry="2.5" fill="#396452"/><path d="M40 36V10" stroke="#fff0ca" stroke-width="2.8"/><path d="M41 10q6-2 15 3l-9 7-6-1Z" fill="#ff8b66"/><circle cx="20" cy="40" r="5" fill="#fff7d9"/><circle cx="18.5" cy="38" r="1.3" fill="white"/></svg></span>Mini-Golf<small>Mit wenigen Schlägen einlochen</small></button>
 <button class="game-choice" id="chooseGrabBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="seaTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#378c98"/><stop offset="1" stop-color="#154d70"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#seaTile)"/><path d="M4 39q11-8 21-2t20-1 15-3v15q0 10-12 11H15Q5 58 4 49Z" fill="#247384"/><path d="M8 45q6-4 12 0m23-7q5-3 10 0" fill="none" stroke="#78cabb" stroke-width="2"/><path d="M11 33Q24 1 44 12" fill="none" stroke="#f2be83" stroke-width="4" stroke-linecap="round"/><path d="M44 12v14q0 7-5 6-4-1-3-6" fill="none" stroke="#f9e5be" stroke-width="2"/><path d="m15 42-6-6v13l6-4q10 12 24-1-13-13-24-2Z" fill="#ffb96a"/><circle cx="33" cy="42" r="1.8" fill="#263d4f"/><path d="m33 54-2-9 5 2 4-7 4 7 6-3-3 10Z" fill="#f6cf68"/><circle cx="40" cy="50" r="2" fill="#f08880"/></svg></span>Schatzgreifer<small>Fische und Krabbenschätze angeln</small></button>
 <button class="game-choice" id="choosePinballBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="novaTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#535087"/><stop offset="1" stop-color="#292848"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#novaTile)"/><path d="M12 45q-9-22 14-30 15-5 25 9" fill="none" stroke="#ab98ed" stroke-width="5"/><path d="M13 43q-7-20 13-26 13-5 22 6" fill="none" stroke="#e7c5ff" stroke-width="1.5"/><path d="m28 22 2 6 6 1-5 4 1 6-5-4-6 3 2-6-4-4 6-.5Z" fill="#ffd288"/><circle cx="44" cy="23" r="8" fill="#99b4d0"/><circle cx="42" cy="21" r="4.8" fill="#fff5e9"/><path d="m13 43 14 8m23-9-13 9" fill="none" stroke="#151831" stroke-width="9" stroke-linecap="round"/><path d="m13 41 14 8m23-9-13 9" fill="none" stroke="#fb939b" stroke-width="7" stroke-linecap="round"/><circle cx="13" cy="41" r="2" fill="#ffe2b9"/><circle cx="50" cy="40" r="2" fill="#ffe2b9"/></svg></span>Taschen-Flipper<small>Rampen und Röhren erobern</small></button>
 <button class="game-choice" id="chooseMergeBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#28465a"/><circle cx="20" cy="43" r="14" fill="#98dfcf"/><circle cx="44" cy="38" r="17" fill="#ffc36b"/><text x="44" y="45" text-anchor="middle" font-size="19" fill="#18344a">4</text></svg></span>Kugel-Merge<small>Zielen und Zahlen verdoppeln</small></button>
 <button class="game-choice" id="chooseKioskBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7a4569"/><path d="M10 40h44v12H10z" fill="#e9a762"/><path d="M10 40h44v3H10z" fill="#ffd9a0"/><path d="M8 10h48v10a6 6 0 0 1-12 0 6 6 0 0 1-12 0 6 6 0 0 1-12 0 6 6 0 0 1-12 0z" fill="#fff3e2"/><path d="M8 10h12v10a6 6 0 0 1-12 0zm24 0h12v10a6 6 0 0 1-12 0z" fill="#f0505f"/><circle cx="23" cy="29" r="4" fill="#8a5230"/><circle cx="41" cy="29" r="4" fill="#8a5230"/><circle cx="32" cy="34" r="10" fill="#d99a5b"/><ellipse cx="32" cy="38" rx="5" ry="3.5" fill="#fff0d8"/><circle cx="28" cy="32" r="1.6" fill="#35203a"/><circle cx="36" cy="32" r="1.6" fill="#35203a"/><circle cx="32" cy="36.5" r="1.5" fill="#35203a"/></svg></span>Tierische Leckerbude<small>Hungrige Tiere schnell bedienen</small></button>
 <button class="game-choice" id="chooseHarborBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#28545f"/><path d="M9 32h13v13H9zm15 0h13v13H24zm15 0h13v13H39zm0-15h13v13H39z" fill="#ffbe72"/><path d="M6 48h51l-8 8H15z" fill="#93dbdb"/></svg></span>Blockhafen<small>Fracht drehen und Linien füllen</small></button>
-        <button class="game-choice" id="chooseRunnerBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#runner"/></svg></span>Metro Run<small>Ausweichen, springen und rutschen</small></button>
-<button class="game-choice" id="chooseChickenBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-8#chicken"/></svg></span>Chicken Shooter<small>Konfetti-Spaß auf dem Hühnerhof</small></button>
-<button class="game-choice" id="chooseFrogBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-8#frog"/></svg></span>Frog Punch<small>Flinke Frösche antippen</small></button>
-        <button class="game-choice" id="chooseSnowBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#snowboard"/></svg></span>Schneefahrt<small>Springe und lande deine Saltos</small></button>
+        <button class="game-choice" id="chooseRunnerBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#runner"/></svg></span>Metro Run<small>Ausweichen, springen und rutschen</small></button>
+<button class="game-choice" id="chooseChickenBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-9#chicken"/></svg></span>Chicken Shooter<small>Konfetti-Spaß auf dem Hühnerhof</small></button>
+<button class="game-choice" id="chooseFrogBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-9#frog"/></svg></span>Frog Punch<small>Flinke Frösche antippen</small></button>
+        <button class="game-choice" id="chooseSnowBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#snowboard"/></svg></span>Schneefahrt<small>Springe und lande deine Saltos</small></button>
       </div>
-      <button class="secondary-btn" id="gameChoiceBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#home"/></svg></button>
+      <button class="secondary-btn" id="gameChoiceBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#home"/></svg></button>
     </div>
 
     <div class="screen" id="screen-kiosk">
@@ -261,7 +261,7 @@
 
     <!-- REWARD GAME SCREEN -->
     <div class="screen" id="screen-game">
-      <div class="game-toolbar"><button class="secondary-btn" id="gameHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#home"/></svg></button><h1>Dino-Sprung <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#dino"/></svg></h1><button class="game-pause-btn" id="gamePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gameFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <div class="game-toolbar"><button class="secondary-btn" id="gameHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#home"/></svg></button><h1>Dino-Sprung <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#dino"/></svg></h1><button class="game-pause-btn" id="gamePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gameFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
 
       <p class="subtitle">Spring über die Kakteen!</p>
 
@@ -292,7 +292,7 @@
 
     <!-- FLAPPY REWARD GAME SCREEN -->
     <div class="screen" id="screen-flappy">
-      <div class="game-toolbar"><button class="secondary-btn" id="flappyHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#home"/></svg></button><h1>Flattervogel <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#bird"/></svg></h1><button class="game-pause-btn" id="flappyPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="flappyFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <div class="game-toolbar"><button class="secondary-btn" id="flappyHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#home"/></svg></button><h1>Flattervogel <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#bird"/></svg></h1><button class="game-pause-btn" id="flappyPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="flappyFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
 
       <p class="subtitle">Flieg durch die Lücken!</p>
 
@@ -321,7 +321,7 @@
 
     <!-- TOWER REWARD GAME SCREEN -->
     <div class="screen" id="screen-tower">
-      <div class="game-toolbar"><button class="secondary-btn" id="towerHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#home"/></svg></button><h1>Turmbauer <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#tower"/></svg></h1><button class="game-pause-btn" id="towerPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="towerFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <div class="game-toolbar"><button class="secondary-btn" id="towerHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#home"/></svg></button><h1>Turmbauer <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#tower"/></svg></h1><button class="game-pause-btn" id="towerPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="towerFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
 
       <p class="subtitle">Staple den höchsten Turm!</p>
 
@@ -349,7 +349,7 @@
     </div>
 
     <div class="screen" id="screen-gravity">
-      <div class="game-toolbar"><button class="secondary-btn" id="gravityHomeBtn">Spiel beenden</button><h1>Gravity Run <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#gravity"/></svg></h1><button class="game-pause-btn" id="gravityPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gravityFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <div class="game-toolbar"><button class="secondary-btn" id="gravityHomeBtn">Spiel beenden</button><h1>Gravity Run <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#gravity"/></svg></h1><button class="game-pause-btn" id="gravityPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gravityFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
 
       <p class="subtitle">Wechsle die Schwerkraft und meistere die Strecke!</p>
 
@@ -597,22 +597,22 @@
 <!-- PROFILE SWITCH MODAL -->
 <div class="modal-overlay" id="profileOverlay">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Mein Profil" style="text-align:center;">
-    <button class="close-x" id="profileClose" aria-label="Profilwahl schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#close"/></svg></button>
+    <button class="close-x" id="profileClose" aria-label="Profilwahl schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#close"/></svg></button>
     <h2>Wer übt gerade?</h2>
     <div id="profileList"></div><button class="secondary-btn" id="openSyncBtn" type="button">Geräte synchronisieren</button><button class="primary-btn" id="editPlayerBtn" type="button">Name und Avatar gestalten</button>
   </div>
 </div>
 
 <nav class="app-navigation" id="appNavigation" aria-label="Hauptnavigation">
-<button id="navLearn" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#book"/></svg><span>Lernen</span></button>
-<button id="navGames" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#game"/></svg><span id="navGamesLabel">Spiele</span></button>
-<button id="navStatistics" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-8#statistics"/></svg><span>Statistik</span></button>
+<button id="navLearn" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#book"/></svg><span>Lernen</span></button>
+<button id="navGames" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#game"/></svg><span id="navGamesLabel">Spiele</span></button>
+<button id="navStatistics" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-9#statistics"/></svg><span>Statistik</span></button>
 </nav>
 <!-- PIN LOCK MODAL -->
 <div class="modal-overlay" id="pinOverlay">
   <div class="modal pin-modal" role="dialog" aria-modal="true" aria-label="Admin entsperren">
-    <button class="close-x" id="pinClose" aria-label="PIN-Eingabe schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#close"/></svg></button>
-    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#lock"/></svg> Admin</h2>
+    <button class="close-x" id="pinClose" aria-label="PIN-Eingabe schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#close"/></svg></button>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#lock"/></svg> Admin</h2>
     <p class="hint" style="margin-bottom:18px;">Bitte PIN eingeben, um Einstellungen zu ändern.</p>
     <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"
            id="pinInput" class="pin-input" placeholder="••••" autocomplete="off" autofocus>
@@ -624,8 +624,8 @@
 <!-- ADMIN MODAL -->
 <div class="modal-overlay" id="adminOverlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-    <button class="close-x" id="closeAdmin" aria-label="Admin schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#close"/></svg></button>
-    <h2 id="adminTitle">Admin <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#settings"/></svg></h2>
+    <button class="close-x" id="closeAdmin" aria-label="Admin schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#close"/></svg></button>
+    <h2 id="adminTitle">Admin <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#settings"/></svg></h2>
     <div class="admin-tabs" role="tablist" aria-label="Bereiche im Admin-Dashboard">
       <button class="admin-tab" id="adminTabOverview" role="tab" aria-selected="true" aria-controls="adminPanelOverview">Übersicht</button>
       <button class="admin-tab" id="adminTabLearning" role="tab" aria-selected="false" aria-controls="adminPanelLearning" tabindex="-1">Lernen</button>
@@ -645,31 +645,31 @@
       <div class="field"><label for="newFactsPerRound">Neue Fragen pro Runde</label><input id="newFactsPerRound" type="number" min="1" max="15" value="5"><p class="hint">So viele neue Fragen haben feste Plätze neben fälligen Wiederholungen. Falsche Antworten kommen in derselben Runde noch bis zu zweimal.</p></div>
       <div class="field"><label for="rewardEvery">Lernminuten pro Belohnungsspiel (ein Spiel dauert 3 Minuten)</label><input id="rewardEvery" type="number" min="1" max="100" value="10"></div>
       <div class="field"><label class="check-label"><input id="caseSensitive" type="checkbox" checked> Groß-/Kleinschreibung streng prüfen</label><p class="hint">Leerzeichen außen und Satzzeichen am Ende werden ausgeglichen.</p></div>
-      <div class="field"><label class="check-label"><input id="soundToggle" type="checkbox" checked> Soundeffekte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#volume"/></svg></label></div>
+      <div class="field"><label class="check-label"><input id="soundToggle" type="checkbox" checked> Soundeffekte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#volume"/></svg></label></div>
       <button class="primary-btn" id="saveAdmin">Änderungen speichern</button><p class="hint" id="settingsMessage" role="status"></p>
     </section>
     <section class="admin-tab-panel" id="adminPanelManage" role="tabpanel" aria-labelledby="adminTabManage" hidden>
       <div class="field"><label>Profile</label><div id="adminProfileList"></div><div class="profile-add"><input id="newProfileName" type="text" maxlength="80" placeholder="Name des Kindes" aria-label="Name des neuen Profils"><button class="secondary-btn" id="addProfileBtn">+ Hinzufügen</button></div></div>
       <div class="field"><label for="newPin">PIN ändern (4 Ziffern)</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Leer = PIN behalten"><button class="secondary-btn" id="savePinBtn">PIN speichern</button><p class="hint">Der Startcode ist 6969. Die PIN schützt die Bedienung auf diesem Gerät.</p></div>
-      <div class="field"><label>Datensicherung</label><div class="modal-actions"><button class="secondary-btn" id="exportBtn">Exportieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#download"/></svg></button><button class="secondary-btn" id="importBtn">Importieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-8#upload"/></svg></button></div><input type="file" id="importFile" accept=".json,application/json" hidden><p class="hint">Sichert alle Profile, Lernstände, Einstellungen und Spielrekorde.</p><p class="backup-reminder" id="backupReminder"></p></div>
+      <div class="field"><label>Datensicherung</label><div class="modal-actions"><button class="secondary-btn" id="exportBtn">Exportieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#download"/></svg></button><button class="secondary-btn" id="importBtn">Importieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-9#upload"/></svg></button></div><input type="file" id="importFile" accept=".json,application/json" hidden><p class="hint">Sichert alle Profile, Lernstände, Einstellungen und Spielrekorde.</p><p class="backup-reminder" id="backupReminder"></p></div>
       <button class="danger-btn" id="resetProgress">Lernfortschritt dieses Profils zurücksetzen</button>
     </section>
   </div>
 </div>
 <div class="storage-notice" id="storageNotice" role="alert" hidden></div>
-<script src="arcade/records.js?v=ml-8"></script>
-<script src="arcade/chicken-shooter.js?v=ml-8"></script>
-<script src="arcade/frog-punch.js?v=ml-8"></script>
-<script src="content.js?v=ml-8"></script>
-<script src="notes.js?v=ml-8"></script>
-<script src="sound.js?v=ml-8"></script>
-<script src="art.js?v=ml-8"></script>
-<script src="views.js?v=ml-8"></script>
-<script src="trainer.js?v=ml-8"></script>
-<script src="arcade/arcade-extra.js?v=ml-8"></script>
-<script src="sync.js?v=ml-8"></script>
-<script src="arcade/kiosk.js?v=ml-8"></script>
-<script src="arcade/kiosk-art.js?v=ml-8"></script>
-<script src="arcade/runtime.js?v=ml-8"></script>
-<script src="app.js?v=ml-8"></script>
+<script src="arcade/records.js?v=ml-9"></script>
+<script src="arcade/chicken-shooter.js?v=ml-9"></script>
+<script src="arcade/frog-punch.js?v=ml-9"></script>
+<script src="content.js?v=ml-9"></script>
+<script src="notes.js?v=ml-9"></script>
+<script src="sound.js?v=ml-9"></script>
+<script src="art.js?v=ml-9"></script>
+<script src="views.js?v=ml-9"></script>
+<script src="trainer.js?v=ml-9"></script>
+<script src="arcade/arcade-extra.js?v=ml-9"></script>
+<script src="sync.js?v=ml-9"></script>
+<script src="arcade/kiosk.js?v=ml-9"></script>
+<script src="arcade/kiosk-art.js?v=ml-9"></script>
+<script src="arcade/runtime.js?v=ml-9"></script>
+<script src="app.js?v=ml-9"></script>
 </body></html>

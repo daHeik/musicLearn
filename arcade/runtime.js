@@ -3641,5 +3641,41 @@
     hasTimeChoice:function(){return !!gameTimeChoice;},endTimeChoice:endGameTimeChoice,startDemo:startDemo,resize:resize,
     resizeSnow:resizeSnowCanvas,resizeRunner:resizeRunnerCanvas,resizeExtra:resizeExtraCanvases,extraKinds:extraArcade.kinds};
   }
-  global.ArcadeRuntime={create:create};
+  // iPadOS offers "undo typing" when the tablet is shaken, also long after the typing, in the middle of a game,
+  // and a web page can neither switch that off nor empty the undo history. So typed text never gets into it:
+  // the edit is cancelled and written into the field by hand.
+  function typeWithoutUndo(doc){
+    var changed=new WeakSet();
+    function send(input,event){input.dispatchEvent(event);}
+    doc.addEventListener('beforeinput',function(e){
+      var input=e.target,type=e.inputType||'';
+      if(e.defaultPrevented||!e.cancelable||e.isComposing||!input||input.tagName!=='INPUT'||!/^(text|search)$/.test(input.type)||input.readOnly)return;
+      var value=input.value,from=input.selectionStart,to=input.selectionEnd,add='';
+      if(type==='insertText'||type==='insertReplacementText'||type==='insertFromPaste'){
+        add=e.data||(e.dataTransfer&&e.dataTransfer.getData('text/plain'))||'';
+        add=add.replace(/[\r\n]+/g,' ');
+        if(input.maxLength>=0)add=add.slice(0,Math.max(0,input.maxLength-value.length+to-from));
+      }else if(/^delete/.test(type)){
+        if(from===to){
+          var before=value.slice(0,from),after=value.slice(to);
+          if(type==='deleteContentBackward')from-=(Array.from(before).pop()||'').length;
+          else if(type==='deleteContentForward')to+=(Array.from(after)[0]||'').length;
+          else if(type==='deleteWordBackward')from-=before.match(/\S*\s*$/)[0].length;
+          else if(type==='deleteSoftLineBackward'||type==='deleteHardLineBackward')from=0;
+          else return;
+        }
+      }else return;
+      e.preventDefault();
+      if(!add&&from===to)return;
+      input.setRangeText(add,from,to,'end');changed.add(input);
+      send(input,new InputEvent('input',{bubbles:true,inputType:type,data:add||null}));
+    });
+    // A value written by hand fires no "change" of its own.
+    doc.addEventListener('focusout',function(e){
+      if(!changed.has(e.target))return;
+      changed.delete(e.target);send(e.target,new Event('change',{bubbles:true}));
+    });
+  }
+  if(global.document&&global.document.addEventListener)typeWithoutUndo(global.document);
+  global.ArcadeRuntime={create:create,typeWithoutUndo:typeWithoutUndo};
 })(typeof window!=='undefined'?window:this);

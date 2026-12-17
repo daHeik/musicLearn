@@ -800,10 +800,10 @@
       cargo.readyAt=s.elapsed+3.5;if(cargo.sizes)enterFrom(cargo,-cargo.facing,0);s.cargo=null;s.streak=0;sound('shark');notice(s,'Der Hai hat deine Beute geschnappt!');
     }
     // The hook can catch the shark itself. Then it is a fight: the shark swims off at once, the shortest way
-    // out of the picture, and takes the line along. Taps at 3 Hz or faster reel it in (a fully run out line
-    // takes 10 s, a shorter one proportionally less), slower ones only hold it; after 1 s without a tap it
+    // out of the picture, and takes the line along. Taps at 4 Hz or faster reel it in (a fully run out line
+    // takes 10 s, a shorter one proportionally less), slower ones only hold it; after 0.6 s without a tap it
     // pulls again.
-    var SHARK_VALUE=2000,SHARK_LOSS=1000,SHARK_REEL=(474-HOOK_REST)/10,SHARK_PULL=70,TAP_GAP=1/3,TAP_IDLE=1;
+    var SHARK_VALUE=2000,SHARK_LOSS=1000,SHARK_REEL=(474-HOOK_REST)/10,SHARK_PULL=70,TAP_GAP=1/4,TAP_IDLE=.6;
     function sharkHooked(shark,p){return shark.warn<=0&&shark.x>20&&shark.x<460&&Math.pow((p.x-shark.x)/58,2)+Math.pow((p.y-shark.y)/24,2)<1;}
     // Puts the hook (the shark's mouth) at a point of the water.
     function moveHook(s,x,y){s.angle=Math.atan2(x-240,y-95);s.length=Math.hypot(x-240,y-95);}
@@ -2165,7 +2165,7 @@
         help:'Wähle unten eine Fracht und tippe auf ihr linkes oberes Zielfeld. Volle Reihen und Spalten werden verschifft. Fülle zuerst die Lücke unten rechts!',keys:'Mit der Tastatur: Pfeile bewegen, N wechselt, R dreht, Leertaste setzt.',
         init:initHarbor,update:tick,draw:drawHarbor,recover:recoverHarbor,action:harborAction,pointer:harborPointer},
       golf:{title:'Mini-Golf',fixedHeight:640,help:'Ziehe auf der Bahn zurück und lasse los. Die Linie zeigt das Ziel. Weiße Punkte zeigen den Weg, wenn er nicht gerade verläuft.',keys:'Am Rechner: ← → zielen, ↑ ↓ für die Kraft, Leertaste schlägt.',init:function(s){s.hole=1;golfCourse(s);},update:updateGolf,draw:drawGolf,recover:function(s){s.strokes=0;},action:golfAction,pointer:golfPointer},
-      grab:{title:'Schatzgreifer',minHeight:640,maxHeight:1120,help:'Tippe zum Start und wieder zum Werfen. Tiefe Fische bringen mehr. Fänge in Serie zählen ×2 und ×3. Rette die Beute vor dem Hai, er jagt sie auch hinauf und hinab und dreht dafür einmal um. Du kannst ihn selbst angeln (+2000): Er schwimmt sofort los. Tippe mindestens 3-mal pro Sekunde, sonst zieht er die Leine aus dem Bild (−1000). Müll kostet 500 Punkte. Goldfisch: +10 Sekunden. Oben rechts erscheint ein Wunschfisch: Er schwimmt gleich einmal schnell und leuchtend vorbei und bringt 1000 Punkte. Zum Schluss kommt der Schwarm.',keys:'Am Rechner: Leertaste wirft.',init:function(s){s.reef=1;s.angle=0;resetHook(s);fillSeabed(s);},update:updateGrab,draw:drawGrab,recover:resetHook,extend:extendGrab,
+      grab:{title:'Schatzgreifer',minHeight:640,maxHeight:1120,help:'Tippe zum Start und wieder zum Werfen. Tiefe Fische bringen mehr. Fänge in Serie zählen ×2 und ×3. Rette die Beute vor dem Hai, er jagt sie auch hinauf und hinab und dreht dafür einmal um. Du kannst ihn selbst angeln (+2000): Er schwimmt sofort los. Tippe mindestens 4-mal pro Sekunde, sonst zieht er die Leine aus dem Bild (−1000). Müll kostet 500 Punkte. Goldfisch: +10 Sekunden. Oben rechts erscheint ein Wunschfisch: Er schwimmt gleich einmal schnell und leuchtend vorbei und bringt 1000 Punkte. Zum Schluss kommt der Schwarm.',keys:'Am Rechner: Leertaste wirft.',init:function(s){s.reef=1;s.angle=0;resetHook(s);fillSeabed(s);},update:updateGrab,draw:drawGrab,recover:resetHook,extend:extendGrab,
         action:function(s,a){if(a!=='fire')return;if(s.phase==='fight'){tapFight(s);return;}if(s.phase!=='swing')return;if(s.awaitingStart){begin('grab');return;}s.phase='out';}},
       pinball:{title:'Taschen-Flipper',maxHeight:1120,help:'Tippe links oder rechts. Halte gedrückt, um die Kugel zu fangen; loslassen und erneut drücken schießt.',keys:'Am Rechner: Pfeiltasten.',tables:pinTables,init:function(s){s.table=pinTables[s.tableId]||pinTables.orbit;s.lamps=[false,false,false];s.flash=[];s.coinTier=0;s.coinFlash=[];s.notice=null;s.boost=1;fillCoins(s);if(s.table.reset)s.table.reset(s);servePin(s);},update:updatePin,draw:drawPin,recover:servePin,
         action:function(s,a,pressed){

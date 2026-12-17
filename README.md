@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand | Version 7 (`ml-7`): Lernzeit sowie richtige und falsche Antworten des Tages in der Statistik, je Aufgabe höchstens 20 Sekunden; Noten- und Pausennamen auch in Kurzform; Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
+| Stand | Version 9 (`ml-9`): Hai angeln ist schwerer (4 statt 3 Tipps je Sekunde); getippter Text landet nicht mehr im Widerrufen-Speicher von iPadOS, damit beim Schütteln möglichst kein Dialog erscheint. Version 7 (`ml-7`): Lernzeit sowie richtige und falsche Antworten des Tages in der Statistik, je Aufgabe höchstens 20 Sekunden; Noten- und Pausennamen auch in Kurzform; Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
 | Letzte Änderung | 17.12.2026 |
 | Betrieb | GitHub Pages (<https://daheik.github.io/musicLearn/>, ohne Geräte-Abgleich) oder Webserver im Heimnetz unter `/musiclearn/` |
 
