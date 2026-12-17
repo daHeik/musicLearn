@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f2f7">
+<link rel="manifest" href="manifest.json">
+<title>Musik – Noten lernen</title>
+<link rel="icon" type="image/svg+xml" href="app-icon.svg?v=ml-5">
+<link rel="apple-touch-icon" href="icon-192.png?v=ml-5">
+<link rel="stylesheet" href="styles.css?v=ml-5">
+<link rel="stylesheet" href="learn.css?v=ml-5">
+<link rel="stylesheet" href="arcade/arcade.css?v=ml-5">
+</head>
+<body>
+
+<header class="app-bar" id="appBar"><button class="gear-btn app-refresh-btn" id="refreshAppBtn" type="button" title="App aktualisieren" aria-label="App aktualisieren"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#retry"/></svg></button><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite" hidden></p><button class="gear-btn round-back-btn" id="abortSessionBtn" type="button" style="display:none;" title="Runde abbrechen und zurück zur Startseite" aria-label="Runde abbrechen und zurück zur Startseite"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#back"/></svg></button><div class="app-tools"><button class="gear-btn" id="gearBtn" title="Admin" aria-label="Admin öffnen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#settings"/></svg><span>Admin</span></button>
+
+<button class="profile-btn" id="profileBtn" style="display:none;" aria-label="Mein Profil"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#user"/></svg></button>
+
+</div></header>
+<div id="app">
+  <div class="card">
+
+    <div class="screen active" id="screen-home">
+      <div class="home-top">
+        <div class="home-heading"><button class="home-avatar" id="homeAvatarBtn" type="button" aria-label="Name und Avatar gestalten"></button><div class="home-greeting">
+          <h1 id="homeGreeting">Musik</h1>
+          <p class="subtitle">Noten, Takte und Klänge – Klasse 5</p>
+        </div></div>
+      </div>
+<div class="home-columns"><div><div class="learn-hero"><button class="primary-btn" id="startBtn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 10 7-10 7Z"/></svg> <span id="startBtnLabel">Runde starten</span></button>
+        <div class="stats-row">
+          <div class="stat-pill"><div class="val" id="streakVal">0</div><div class="lbl">Tage Serie</div></div>
+          <div class="stat-pill"><div class="val" id="todayVal">0</div><div class="lbl">Heute</div></div>
+        </div></div><div class="learn-options"><button class="scope-button" id="studyScopeBtn"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#cards"/></svg> Lernstoff auswählen</span><strong id="scopeSummary">Alle Themen</strong></button>
+      <div class="direction-picker" role="group" aria-label="Abfrageart der Runde">
+        <button type="button" id="mode-mc" aria-pressed="false">Auswählen</button>
+        <button type="button" id="mode-write" aria-pressed="false">Schreiben</button>
+        <button type="button" id="mode-mixed" aria-pressed="true">Gemischt</button>
+      </div>
+</div></div><div><h2 class="section-label">Gezielt üben</h2><div class="home-actions" aria-label="Übungsbereiche">
+        <button class="primary-btn extra-round-btn" id="mistakesBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#retry"/></svg> Schwierige Fragen</span><small class="action-note">Kurze Runde mit deinen Fehlern</small></button>
+        <button class="secondary-btn" id="testModeBtn" type="button"><span class="action-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#check"/></svg> Probe</span><small class="action-note">Wie in der Schule – ohne Hilfe</small></button>
+      </div>
+</div></div>
+      <h2 class="section-label">Meine Themen</h2>
+      <p class="hint">Tippe auf ein Thema: Lernen, Auswählen oder Schreiben.</p>
+      <div class="topic-grid" id="topicGrid"></div>
+<p class="reward-note" id="rewardNote"></p>
+<p class="app-version" id="appVersion">Version 5</p><p class="app-version">Klavierklang: Salamander Grand Piano von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) · <a href="quellen.html">Quellen und Lizenzen</a></p><button class="sync-status-link" id="homeSyncBtn" type="button" hidden></button>
+</div>
+    <div class="screen" id="screen-sync">
+      <h1>Deine Geräte verbinden</h1>
+      <p class="subtitle">Lernfortschritt, Avatar, Sticker und Rekorde zwischen Geräten abgleichen.</p>
+      <p id="syncStatus" class="scope-preview" role="status" aria-live="polite"></p>
+      <div id="syncSetup">
+        <div class="field"><label for="syncDeviceName">Dieses Gerät</label><input id="syncDeviceName" class="answer-input" maxlength="60" placeholder="z. B. Mein iPad" autocomplete="off"></div>
+        <button id="syncCreateBtn" class="primary-btn" type="button">Dieses Profil auf dem Pi bereitstellen</button>
+        <p class="hint">Beginne auf dem Gerät mit dem gewünschten Lernstand. Der Pi übernimmt dieses Profil als Ausgangsstand.</p>
+        <h2>Mit einem bestehenden Profil verbinden</h2>
+        <div class="field"><label for="syncPairInput">Kopplungscode vom anderen Gerät</label><input id="syncPairInput" class="answer-input" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCDE-FG234"></div>
+        <button id="syncJoinBtn" class="secondary-btn" type="button">Gerät verbinden</button>
+        <p class="hint">Dabei wird das aktuelle lokale Profil durch das verbundene Profil ersetzt. Die anderen lokalen Profile bleiben erhalten. Vorher wird automatisch eine lokale Sicherung angelegt; exportiere wichtige Stände zusätzlich im Admin-Bereich.</p>
+      </div>
+      <div id="syncConnected" hidden>
+        <button id="syncNowBtn" class="primary-btn" type="button">Jetzt synchronisieren</button>
+        <button id="syncPairBtn" class="secondary-btn" type="button">Weiteres Gerät verbinden</button>
+        <p id="syncPairCode" class="sync-pair-code" role="status" hidden></p>
+        <p class="hint">Der Code gilt zehn Minuten und kann einmal verwendet werden. Auf dem zweiten Gerät: Profil → Geräte synchronisieren.</p>
+        <p id="syncWallet" class="hint"></p>
+        <button id="syncReserveBtn" class="secondary-btn" type="button">Spiele auf diesem Gerät freigeben</button>
+        <p class="hint">Ein bestätigtes Spiel wird für dieses Gerät reserviert und ist auch offline spielbar. Gib es hier frei, wenn du auf das andere Gerät wechseln möchtest. Neue Offline-Belohnungen werden nach dem Abgleich nutzbar.</p>
+        <div id="syncDevices" class="sync-devices"></div>
+        <button id="syncDisconnectBtn" class="secondary-btn" type="button">Dieses Gerät trennen</button>
+      </div>
+      <p class="hint">Der Abgleich läuft automatisch, solange die App geöffnet ist und der Pi erreichbar ist. Unterwegs lernst du offline; zuhause werden die Antworten nachgetragen. Laufende Spiele bleiben gerätelokal. Verbindungen gelten pro Profil; die Admin-PIN bleibt lokal.</p>
+      <button id="syncBackBtn" class="secondary-btn" type="button">Zurück</button>
+    </div>
+    <div class="screen" id="screen-study-scope">
+      <h1>Dein Lernstoff</h1><p class="subtitle">Welche Themen möchtest du in der Runde üben?</p>
+      <div class="scope-choices" id="scopeChoices"></div>
+      <div class="modal-actions"><button class="secondary-btn" id="scopeAllBtn" type="button">Alle</button><button class="secondary-btn" id="scopeNoneBtn" type="button">Keine</button></div>
+      <p class="scope-preview" id="scopePreview" role="status" aria-live="polite"></p>
+      <button class="primary-btn" id="applyScopeBtn" type="button">Auswahl übernehmen</button>
+      <button class="secondary-btn" id="scopeBackBtn" type="button">Zurück</button>
+    </div>
+    <div class="screen" id="screen-topic">
+      <h1 id="topicTitle"></h1>
+      <progress id="topicProgressBar" max="100" value="0" aria-label="Fortschritt im Thema"></progress>
+      <p class="subtitle" id="topicProgressText"></p>
+      <div class="mode-cards">
+        <button class="mode-card" id="learnModeBtn" type="button"><span data-art="buch"></span><strong>1. Lernen</strong><small>Anschauen und merken – ohne Fragen</small></button>
+        <button class="mode-card" id="mcModeBtn" type="button"><span data-art="finger"></span><strong>2. Auswählen</strong><small>Die richtige Antwort antippen</small></button>
+        <button class="mode-card" id="writeModeBtn" type="button"><span data-art="stift"></span><strong>3. Schreiben</strong><small>Die Antwort selbst eintippen</small></button>
+      </div>
+      <button class="secondary-btn" id="topicBackBtn" type="button">Zurück</button>
+    </div>
+    <div class="screen" id="screen-lesson">
+      <h1 id="lessonTitle"></h1><p class="subtitle">Schau genau hin und lies laut mit.</p>
+      <div id="lessonBody" class="lesson-body"></div>
+      <button class="primary-btn" id="lessonQuizBtn" type="button">Jetzt ausprobieren</button>
+      <button class="secondary-btn" id="lessonBackBtn" type="button">Zurück</button>
+    </div>
+    <div class="screen" id="screen-question">
+      <div class="progress-dots" id="progressDots"></div>
+      <p class="question-source" id="questionSource"></p>
+      <div class="question" id="questionText"></div>
+      <div class="q-layout">
+      <div id="questionPicture" class="question-picture" hidden></div>
+      <div class="q-side">
+      <div id="answerArea"></div>
+      <div class="feedback" id="feedbackText" role="status" aria-live="polite"></div>
+      <div class="answer-correction" id="answerCorrection" hidden></div>
+      <button class="primary-btn" id="nextQuestionBtn" type="button" hidden>Weiter <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#arrow"/></svg></button>
+      <p class="tap-hint" id="tapHint" hidden>oder tippe irgendwo auf den Bildschirm</p>
+      <button class="secondary-btn" id="skipBtn" type="button" hidden>Weiß ich nicht · überspringen</button>
+      </div>
+      </div>
+    </div>
+    <div class="screen" id="screen-test-setup">
+      <h1>Probe</h1><p class="subtitle">Was kannst du schon ohne Hilfe? Alles wird geschrieben.</p>
+      <div class="field"><label for="testCount">Anzahl Fragen</label><select id="testCount"><option value="10">10 Fragen</option><option value="20">20 Fragen</option><option value="200">Alle Fragen der Auswahl</option></select></div>
+      <p id="testPreview" class="scope-preview" role="status"></p>
+      <button id="beginTestBtn" class="primary-btn" type="button">Probe starten</button>
+      <h2 class="section-label">Deine bisherigen Proben</h2><div id="testHistory" class="test-history"></div>
+      <button id="testSetupBackBtn" class="secondary-btn" type="button">Zurück</button>
+    </div>
+    <div class="screen" id="screen-test-result">
+      <h1>Dein Ergebnis</h1><div id="testScore" class="test-score"></div><p id="testScoreNote" class="scope-preview"></p>
+      <div id="testErrors" class="test-errors"></div>
+      <button id="testPracticeBtn" class="primary-btn" type="button" hidden>Diese Fragen nachüben</button>
+      <button id="testAgainBtn" class="secondary-btn" type="button">Neue Probe</button>
+      <button id="testResultHomeBtn" class="secondary-btn" type="button">Zurück zum Lernen</button>
+    </div>
+<div class="screen" id="screen-statistics">
+<h1>Statistik</h1><p class="subtitle">Dein Musikwissen wächst mit jeder Runde.</p>
+<div class="statistics-layout"><div><dl class="statistics-grid">
+<div class="statistic"><dt>Antworten heute</dt><dd id="statToday">0</dd></div>
+<div class="statistic"><dt>Antworten · letzte 7 Tage</dt><dd id="statWeek">0</dd></div>
+<div class="statistic"><dt>Antworten insgesamt</dt><dd id="statTotal">0</dd></div>
+<div class="statistic"><dt>Gespielte Spiele</dt><dd id="statGames">0</dd><small id="statGamesSince"></small></div>
+</dl><p class="stat-count-note">Gezählt werden beantwortete Abfragen, einschließlich Wiederholungen.</p></div>
+<div><h2 class="section-label">Das hast du erreicht</h2><div class="statistics-links">
+<button class="secondary-btn" id="achievementsBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#award"/></svg><span>Erfolge<small>Deine Lernserie und Abzeichen</small></span><span aria-hidden="true">›</span></button>
+<button class="secondary-btn" id="stickersBtn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#award"/></svg><span>Meine Sticker<small>Dein Stickeralbum</small></span><span aria-hidden="true">›</span></button>
+</div></div></div>
+<section class="page-statistics"><h2 class="section-label">Deine Themen</h2><div id="topicStatistics"></div></section></div>
+<div class="screen" id="screen-achievements"><h1>Erfolge</h1><p class="subtitle" id="achievementSummary"></p><div class="badge-row" id="achievementBadges"></div><button class="secondary-btn" id="achievementsBackBtn">Zur Statistik</button></div>
+
+    <div class="screen" id="screen-done">
+      <div class="completion-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#complete"/></svg></div>
+      <h1>Super gemacht!</h1>
+      <p class="subtitle" id="doneSubtitle">Du hast alle Aufgaben für heute geschafft.</p>
+      <div class="stats-row">
+        <div class="stat-pill">
+          <div class="val" id="doneStreakVal">1</div>
+          <div class="lbl">Tage Serie</div>
+        </div>
+        <div class="stat-pill">
+          <div class="val" id="doneCorrectVal">5/5</div>
+          <div class="lbl">Richtig</div>
+        </div>
+      </div>
+      <p class="subtitle" id="doneReward" style="display:none; margin:0 0 20px;"></p>
+      <button class="secondary-btn" id="doneRewardGameBtn" style="display:none;">Belohnungsspiel wählen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#game"/></svg></button>
+      <div class="round-review" id="roundReview" hidden><section><h2 id="roundPracticeTitle"></h2><ul id="roundPracticeList"></ul></section></div>
+      <button class="primary-btn" id="donePracticeBtn" hidden>Fehler nachüben</button>
+      <button class="primary-btn" id="doneBonusBtn">Noch einmal <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#retry"/></svg></button>
+      <button class="secondary-btn" id="doneHomeBtn">Fertig für heute <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#complete"/></svg></button>
+    </div>
+
+    <!-- STICKER ALBUM SCREEN -->
+    <div class="screen" id="screen-stickers">
+      <h1>Meine Sticker <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#award"/></svg></h1>
+      <p class="subtitle" id="stickerCountLine"></p>
+      <div class="badge-row" id="badgeRow"></div>
+      <div class="sticker-grid" id="stickerGrid"></div>
+      <button class="secondary-btn" id="stickersBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#home"/></svg></button>
+    </div>
+
+    <!-- REWARD GAME CHOICE -->
+    <div class="screen" id="screen-game-choice">
+      <h1>Spiele <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#game"/></svg></h1>
+      <p class="subtitle">Deine Pause nach dem Lernen.</p><p class="game-availability" id="gameAvailability" role="status"></p><button class="secondary-btn" id="rewardBtn" style="display:none">Belohnungsspiel wählen</button>
+      <div class="game-choice-grid">
+        <button class="game-choice" id="chooseDinoBtn">
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#dino"/></svg></span>Dino-Sprung
+          <small>Spring über Hindernisse</small>
+        </button>
+        <button class="game-choice" id="chooseFlappyBtn">
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#bird"/></svg></span>Flattervogel
+          <small>Flieg durch die Röhren</small>
+        </button>
+        <button class="game-choice" id="chooseTowerBtn">
+          <span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#tower"/></svg></span>Turmbauer
+          <small>Staple die Bausteine</small>
+        </button>
+        <button class="game-choice" id="chooseGravityBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#gravity"/></svg></span>Gravity Run<small>Wechsle zwischen Boden und Decke</small></button>
+        <button class="game-choice" id="chooseBrickBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#brick"/></svg></span>Bricks<small>Räume die Steine mit Ball und Schläger ab</small></button>
+        <button class="game-choice" id="chooseSnakeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#caterpillar"/></svg></span>Cleo<small>Lass deine Regenbogenraupe wachsen</small></button>
+<button class="game-choice" id="chooseDoodleBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#jump"/></svg></span>Wolkenhüpfer<small>Springe immer höher</small></button>
+<button class="game-choice" id="chooseTilesBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#tiles"/></svg></span>2048<small>Zahlen clever kombinieren</small></button>
+<button class="game-choice" id="chooseMazeBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#maze"/></svg></span>Käsejagd<small>Käse sammeln, Katzen austricksen</small></button>
+<button class="game-choice" id="chooseAsteroidBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#rocket"/></svg></span>Meteorflug<small>Mit der Rakete durchs All</small></button>
+<button class="game-choice" id="chooseGolfBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="mintTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#387f69"/><stop offset="1" stop-color="#214d4b"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#mintTile)"/><ellipse cx="31" cy="47" rx="25" ry="10" fill="#284f40"/><path d="M7 43q-3-7 9-10t19-1q10-6 18-2 11 9-2 15-8 3-19 2-19 5-25-4Z" fill="#a7db87"/><path d="M11 43q8 5 19 1t20-3" fill="none" stroke="#7dc17d" stroke-width="2"/><ellipse cx="40" cy="37" rx="6" ry="2.5" fill="#396452"/><path d="M40 36V10" stroke="#fff0ca" stroke-width="2.8"/><path d="M41 10q6-2 15 3l-9 7-6-1Z" fill="#ff8b66"/><circle cx="20" cy="40" r="5" fill="#fff7d9"/><circle cx="18.5" cy="38" r="1.3" fill="white"/></svg></span>Mini-Golf<small>Mit wenigen Schlägen einlochen</small></button>
+<button class="game-choice" id="chooseGrabBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="seaTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#378c98"/><stop offset="1" stop-color="#154d70"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#seaTile)"/><path d="M4 39q11-8 21-2t20-1 15-3v15q0 10-12 11H15Q5 58 4 49Z" fill="#247384"/><path d="M8 45q6-4 12 0m23-7q5-3 10 0" fill="none" stroke="#78cabb" stroke-width="2"/><path d="M11 33Q24 1 44 12" fill="none" stroke="#f2be83" stroke-width="4" stroke-linecap="round"/><path d="M44 12v14q0 7-5 6-4-1-3-6" fill="none" stroke="#f9e5be" stroke-width="2"/><path d="m15 42-6-6v13l6-4q10 12 24-1-13-13-24-2Z" fill="#ffb96a"/><circle cx="33" cy="42" r="1.8" fill="#263d4f"/><path d="m33 54-2-9 5 2 4-7 4 7 6-3-3 10Z" fill="#f6cf68"/><circle cx="40" cy="50" r="2" fill="#f08880"/></svg></span>Schatzgreifer<small>Fische und Krabbenschätze angeln</small></button>
+<button class="game-choice" id="choosePinballBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="novaTile" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#535087"/><stop offset="1" stop-color="#292848"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#novaTile)"/><path d="M12 45q-9-22 14-30 15-5 25 9" fill="none" stroke="#ab98ed" stroke-width="5"/><path d="M13 43q-7-20 13-26 13-5 22 6" fill="none" stroke="#e7c5ff" stroke-width="1.5"/><path d="m28 22 2 6 6 1-5 4 1 6-5-4-6 3 2-6-4-4 6-.5Z" fill="#ffd288"/><circle cx="44" cy="23" r="8" fill="#99b4d0"/><circle cx="42" cy="21" r="4.8" fill="#fff5e9"/><path d="m13 43 14 8m23-9-13 9" fill="none" stroke="#151831" stroke-width="9" stroke-linecap="round"/><path d="m13 41 14 8m23-9-13 9" fill="none" stroke="#fb939b" stroke-width="7" stroke-linecap="round"/><circle cx="13" cy="41" r="2" fill="#ffe2b9"/><circle cx="50" cy="40" r="2" fill="#ffe2b9"/></svg></span>Taschen-Flipper<small>Rampen und Röhren erobern</small></button>
+<button class="game-choice" id="chooseMergeBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#28465a"/><circle cx="20" cy="43" r="14" fill="#98dfcf"/><circle cx="44" cy="38" r="17" fill="#ffc36b"/><text x="44" y="45" text-anchor="middle" font-size="19" fill="#18344a">4</text></svg></span>Kugel-Merge<small>Zielen und Zahlen verdoppeln</small></button>
+<button class="game-choice" id="chooseKioskBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#7a4569"/><path d="M10 40h44v12H10z" fill="#e9a762"/><path d="M10 40h44v3H10z" fill="#ffd9a0"/><path d="M8 10h48v10a6 6 0 0 1-12 0 6 6 0 0 1-12 0 6 6 0 0 1-12 0 6 6 0 0 1-12 0z" fill="#fff3e2"/><path d="M8 10h12v10a6 6 0 0 1-12 0zm24 0h12v10a6 6 0 0 1-12 0z" fill="#f0505f"/><circle cx="23" cy="29" r="4" fill="#8a5230"/><circle cx="41" cy="29" r="4" fill="#8a5230"/><circle cx="32" cy="34" r="10" fill="#d99a5b"/><ellipse cx="32" cy="38" rx="5" ry="3.5" fill="#fff0d8"/><circle cx="28" cy="32" r="1.6" fill="#35203a"/><circle cx="36" cy="32" r="1.6" fill="#35203a"/><circle cx="32" cy="36.5" r="1.5" fill="#35203a"/></svg></span>Tierische Leckerbude<small>Hungrige Tiere schnell bedienen</small></button>
+<button class="game-choice" id="chooseHarborBtn"><span class="game-choice-icon" aria-hidden="true"><svg class="icon game-art" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#28545f"/><path d="M9 32h13v13H9zm15 0h13v13H24zm15 0h13v13H39zm0-15h13v13H39z" fill="#ffbe72"/><path d="M6 48h51l-8 8H15z" fill="#93dbdb"/></svg></span>Blockhafen<small>Fracht drehen und Linien füllen</small></button>
+        <button class="game-choice" id="chooseRunnerBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#runner"/></svg></span>Metro Run<small>Ausweichen, springen und rutschen</small></button>
+<button class="game-choice" id="chooseChickenBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-5#chicken"/></svg></span>Chicken Shooter<small>Konfetti-Spaß auf dem Hühnerhof</small></button>
+<button class="game-choice" id="chooseFrogBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 100 100" aria-hidden="true"><use href="icons.svg?v=ml-5#frog"/></svg></span>Frog Punch<small>Flinke Frösche antippen</small></button>
+        <button class="game-choice" id="chooseSnowBtn"><span class="game-choice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#snowboard"/></svg></span>Schneefahrt<small>Springe und lande deine Saltos</small></button>
+      </div>
+      <button class="secondary-btn" id="gameChoiceBackBtn">Zurück <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#home"/></svg></button>
+    </div>
+
+    <div class="screen" id="screen-kiosk">
+      <div class="game-toolbar"><button class="secondary-btn" id="kioskHomeBtn">Spiel beenden</button><h1>Tierische Leckerbude</h1><button class="game-pause-btn" id="kioskPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="kioskFullscreenBtn">Vollbild</button></div>
+      <div class="game-hud"><span id="kioskTime">0:30</span><span id="kioskAttempts">Versuch: 1/3</span><span id="kioskGuests">Gäste: 0/12</span><span id="kioskScore">Punkte: 0</span></div>
+      <div class="kiosk-scene" id="kioskWrap" tabindex="0" role="application" aria-label="Leckerbude: Tippe das bestellte Essen an. Tastatur: Ziffern 1 bis 9.">
+        <canvas id="kioskCanvas" width="480" height="640" aria-hidden="true"></canvas>
+        <div class="frog-panel" id="kioskOverlay"><div class="frog-panel-card" role="status" aria-live="polite"><h2 id="kioskOverlayTitle">Bereit für die Leckerbude?</h2><p id="kioskOverlayText"></p>
+          <div class="kiosk-levels" id="kioskLevels">
+            <button type="button" id="kioskEasyBtn"><span>Leicht<small id="kiosk-easy-goal"></small></span></button>
+            <button type="button" id="kioskMediumBtn"><span>Mittel<small id="kiosk-medium-goal"></small></span></button>
+            <button type="button" class="kiosk-hard" id="kioskHardBtn"><span>Schwer<small id="kiosk-hard-goal"></small></span><strong id="kioskPrize"></strong></button>
+          </div>
+          <button class="secondary-btn" id="kioskAgainBtn" hidden>Zur Spielübersicht</button></div></div>
+      </div>
+      <section class="frog-leaderboard" aria-labelledby="kioskLeaderboardTitle"><h2 id="kioskLeaderboardTitle">Bestenliste · Top 5 · Punkte pro Spiel</h2><ol id="kioskLeaders"></ol></section>
+    </div>
+    <div class="screen" id="screen-chicken">
+      <div class="game-toolbar"><button class="secondary-btn" id="chickenHomeBtn">Spiel beenden</button><h1>Chicken Shooter</h1><button class="game-pause-btn" id="chickenPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="chickenFullscreenBtn">Vollbild</button></div>
+      <div class="game-hud"><span id="chickenTime">1:30</span><span id="chickenScore">Punkte: 0</span><span id="chickenBest">Rekord: 0</span><button class="secondary-btn" id="chickenReloadBtn">Nachladen · 6/6</button></div>
+      <div class="chicken-scene" id="chickenWrap">
+        <canvas id="chickenCanvas" width="1000" height="600" tabindex="0" role="img" aria-label="Hühnerhof: Hühner antippen. Tastatur: Pfeiltasten bewegen das Fadenkreuz, Leertaste trifft, R lädt nach."></canvas>
+        <div class="frog-panel" id="chickenOverlay"><div class="frog-panel-card"><span class="frog-panel-eyebrow">KONFETTI AUF DEM HÜHNERHOF</span><h2 id="chickenTitle">Bereit für Chicken Shooter?</h2><p id="chickenIntro">Tippe die Hühner an: Sie fliegen mit einem fröhlichen Gack in einer Konfettiwolke davon! Kleine und schnelle Hühner geben mehr Punkte. Jeder Fehlschuss kostet 100 Punkte. Sechs Konfettischüsse, eine Sekunde nachladen. Ein Spiel dauert 90 Sekunden.</p><button class="primary-btn" id="chickenStartBtn">Spiel starten</button><button class="secondary-btn" id="chickenAgainBtn" hidden>Zur Spielübersicht</button></div></div>
+      </div>
+      <section class="frog-leaderboard" aria-labelledby="chickenLeaderboardTitle"><h2 id="chickenLeaderboardTitle">Bestenliste · Top 5 · Punkte pro Spiel</h2><ol id="chickenLeaders"></ol></section>
+      <p class="frog-hint">Antippen oder klicken · Taste zum Nachladen<span class="keyboard-hint"> (R) · Pfeile + Leertaste mit Fadenkreuz</span> · Fehlschuss: −100 Punkte · Hinter Bäumen und Scheunen sind Hühner geschützt.</p>
+    </div>
+    <div class="screen" id="screen-frog">
+      <div class="game-toolbar"><button class="secondary-btn" id="frogHomeBtn">Spiel beenden</button><h1>Frog Punch</h1><button class="game-pause-btn" id="frogPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="frogFullscreenBtn">Vollbild</button></div>
+      <div class="game-hud"><span id="frogTime">0:40</span><span id="frogRounds">Runde 1/3</span><span id="frogScore">Punkte: 0</span><span id="frogBest">Rekord: 0</span></div>
+      <div class="frog-scene" id="frogWrap">
+        <div class="frog-scenery" aria-hidden="true"><svg class="frog-season" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g class="frog-halloween"><circle cx="850" cy="72" r="42" fill="#fff2be"/><path d="M702 72q18-23 28 0q12-25 32-4l-15 13-17-5-13 10Z" fill="#4f445d"/><path d="M0 0 110 0M0 0 0 110M0 0 88 88M0 35Q28 28 35 0M0 70Q53 54 70 0M0 105Q80 80 105 0" fill="none" stroke="#fff6e2" stroke-width="3"/><ellipse cx="120" cy="525" rx="40" ry="27" fill="#f6a43b"/><path d="m120 499 5-16m-27 35 12-5 9 5m8 0 12-5 9 5m-38 16 28 0-14 9Z" fill="#634b41"/><path d="m430 65 14-31 20 30 15 6h-60Z" fill="#634d75"/><path d="m437 67 38 15-64 5" fill="none" stroke="#634d75" stroke-width="7"/></g><g class="frog-christmas"><path d="M410 52Q560 140 720 74Q850 30 990 118" fill="none" stroke="#ffffff" stroke-width="3" opacity=".75"/><path d="M450 34Q600 110 760 58" fill="none" stroke="#ffffff" stroke-width="2" opacity=".55"/><path d="M0 18Q250 122 500 18Q750 122 1000 18" fill="none" stroke="#26372f" stroke-width="2.5"/><ellipse cx="41" cy="40" rx="5" ry="7" fill="#ffd166"/><ellipse cx="83" cy="53" rx="5" ry="7" fill="#6fe3a5"/><ellipse cx="125" cy="64" rx="5" ry="7" fill="#6cc4ff"/><ellipse cx="166" cy="71" rx="5" ry="7" fill="#ffa94d"/><ellipse cx="208" cy="75" rx="5" ry="7" fill="#d98cff"/><ellipse cx="250" cy="77" rx="5" ry="7" fill="#ff5a6e"/><ellipse cx="291" cy="75" rx="5" ry="7" fill="#ffd166"/><ellipse cx="333" cy="71" rx="5" ry="7" fill="#6fe3a5"/><ellipse cx="375" cy="64" rx="5" ry="7" fill="#6cc4ff"/><ellipse cx="416" cy="53" rx="5" ry="7" fill="#ffa94d"/><ellipse cx="458" cy="40" rx="5" ry="7" fill="#d98cff"/><ellipse cx="500" cy="25" rx="5" ry="7" fill="#ff5a6e"/><ellipse cx="541" cy="40" rx="5" ry="7" fill="#ffd166"/><ellipse cx="583" cy="53" rx="5" ry="7" fill="#6fe3a5"/><ellipse cx="625" cy="64" rx="5" ry="7" fill="#6cc4ff"/><ellipse cx="666" cy="71" rx="5" ry="7" fill="#ffa94d"/><ellipse cx="708" cy="75" rx="5" ry="7" fill="#d98cff"/><ellipse cx="750" cy="77" rx="5" ry="7" fill="#ff5a6e"/><ellipse cx="791" cy="75" rx="5" ry="7" fill="#ffd166"/><ellipse cx="833" cy="71" rx="5" ry="7" fill="#6fe3a5"/><ellipse cx="875" cy="64" rx="5" ry="7" fill="#6cc4ff"/><ellipse cx="916" cy="53" rx="5" ry="7" fill="#ffa94d"/><ellipse cx="958" cy="40" rx="5" ry="7" fill="#d98cff"/><g transform="translate(-32 40)"><path d="M70 370 L26 455 L113 455 Z" fill="#1f5a46"/><path d="M32 452 Q70 443 107 452" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><path d="M70 423 L6 506 L133 506 Z" fill="#1f5a46"/><path d="M12 503 Q70 494 127 503" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><path d="M70 474 L-9 560 L149 560 Z" fill="#1f5a46"/><path d="M-3 557 Q70 548 143 557" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><rect x="60" y="560" width="19" height="15" fill="#6b4a35"/><circle cx="46" cy="522" r="5" fill="#ff5a6e"/><circle cx="97" cy="512" r="5" fill="#ffd166"/><circle cx="70" cy="480" r="5" fill="#6fe3a5"/><circle cx="50" cy="455" r="5" fill="#6cc4ff"/><circle cx="92" cy="442" r="5" fill="#ffa94d"/><circle cx="66" cy="408" r="5" fill="#d98cff"/><path d="M70 356l6 12 13 1-10 9 3 13-12-7-12 7 3-13-10-9 13-1Z" fill="#ffd27a"/></g><g transform="translate(16 -130)"><path d="M948 320 L913 387 L982 387 Z" fill="#1f5a46"/><path d="M919 384 Q948 375 976 384" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><path d="M948 362 L897 428 L998 428 Z" fill="#1f5a46"/><path d="M903 425 Q948 416 992 425" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><path d="M948 402 L885 470 L1011 470 Z" fill="#1f5a46"/><path d="M891 467 Q948 458 1005 467" fill="none" stroke="#f6fbff" stroke-width="5" stroke-linecap="round"/><rect x="940" y="470" width="15" height="12" fill="#6b4a35"/><circle cx="929" cy="440" r="5" fill="#ff5a6e"/><circle cx="970" cy="432" r="5" fill="#ffd166"/><circle cx="948" cy="407" r="5" fill="#6fe3a5"/><circle cx="932" cy="387" r="5" fill="#6cc4ff"/><circle cx="965" cy="377" r="5" fill="#ffa94d"/><circle cx="944" cy="350" r="5" fill="#d98cff"/><path d="M948 306l6 12 13 1-10 9 3 13-12-7-12 7 3-13-10-9 13-1Z" fill="#ffd27a"/></g><g transform="translate(818 74) scale(.7)"><ellipse cx="190" cy="566" rx="44" ry="10" fill="#b9cbd8"/><circle cx="190" cy="532" r="36" fill="#fbfdff"/><circle cx="190" cy="478" r="25" fill="#fbfdff"/><rect x="170" y="440" width="40" height="22" rx="4" fill="#2b2d3a"/><rect x="162" y="458" width="56" height="7" rx="3" fill="#2b2d3a"/><rect x="170" y="452" width="40" height="5" fill="#c8323f"/><circle cx="182" cy="474" r="3" fill="#2b2d3a"/><circle cx="198" cy="474" r="3" fill="#2b2d3a"/><path d="M190 481l18 4-18 3Z" fill="#f08a2a"/><path d="M168 498q22 12 44 0l-2 9q-20 9-40 0Z" fill="#c8323f"/><path d="M200 505l4 24 9-2-5-22Z" fill="#c8323f"/><circle cx="190" cy="522" r="3.5" fill="#2b2d3a"/><circle cx="190" cy="540" r="3.5" fill="#2b2d3a"/><path d="M156 526l-30-24M224 526l30-22" stroke="#6b4a35" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(118 140) scale(.8)"><rect x="842" y="520" width="58" height="46" rx="4" fill="#c8323f"/><path d="M866 520v46M842 541h58" stroke="#ffd27a" stroke-width="7"/><path d="M871 520q-18-20-22 0M871 520q18-20 22 0" fill="none" stroke="#ffd27a" stroke-width="5"/><rect x="900" y="536" width="40" height="30" rx="3" fill="#2f8a5f"/><path d="M920 536v30M900 550h40" stroke="#fff6e3" stroke-width="5"/></g><g fill="#ffffff" opacity=".85"><circle cx="330" cy="140" r="4"/><circle cx="560" cy="250" r="3"/><circle cx="780" cy="200" r="4"/><circle cx="260" cy="330" r="3"/><circle cx="660" cy="420" r="4"/><circle cx="420" cy="480" r="3"/><circle cx="860" cy="330" r="3"/><circle cx="120" cy="220" r="4"/><circle cx="500" cy="360" r="3"/><circle cx="720" cy="540" r="3"/></g></g></svg><div class="frog-pond"></div><span class="frog-waterlily">✿</span><span class="frog-reeds">❧</span><span class="frog-reeds frog-reeds-right">❧</span><span class="frog-pebble"></span></div>
+        <div class="frog-field" id="frogField" role="group" aria-label="15 Froschlöcher. Tippe die auftauchenden Frösche an."></div>
+        <div class="frog-panel" id="frogOverlay"><div class="frog-panel-card"><span class="frog-panel-eyebrow">TEICHPARTIE</span><h2 id="frogOverlayTitle">Bereit für Frog Punch?</h2><p id="frogOverlayText">Einzelne Frösche bleiben 750 ms, Paare 1 Sekunde. Drei Runden à 40 Sekunden pro Spiel.</p><button class="primary-btn" id="frogStartBtn">Runde starten</button><button class="secondary-btn" id="frogAgainBtn" hidden>Zur Spielübersicht</button></div></div>
+      </div>
+      <section class="frog-leaderboard" aria-labelledby="frogLeaderboardTitle"><h2 id="frogLeaderboardTitle">Bestenliste · Top 5 · Punkte pro Spiel</h2><ol id="frogLeaders"></ol></section>
+      <p class="frog-hint" id="frogHint" role="status" aria-live="polite">Einzelne: 750 ms · Paare: 1 s · ein Punkt pro Frosch</p>
+    </div>
+
+    <!-- REWARD GAME SCREEN -->
+    <div class="screen" id="screen-game">
+      <div class="game-toolbar"><button class="secondary-btn" id="gameHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#home"/></svg></button><h1>Dino-Sprung <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#dino"/></svg></h1><button class="game-pause-btn" id="gamePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gameFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+
+      <p class="subtitle">Spring über die Kakteen!</p>
+
+
+      <div class="game-hud">
+        <span id="gameTime">3:00</span>
+        <span id="gameAttempts">Versuche: 0/3</span>
+        <span id="gameScore">Punkte: 0</span>
+        <span id="gameLevel">Stufe: 1/6</span>
+        <span id="gameStars">Sterne: 0 · Super 0/3</span>
+        <span id="gameCombo">Combo ×1</span>
+      </div>
+      <div class="game-wrap" id="gameWrap" tabindex="0" role="group" aria-label="Spielfeld für Dino-Sprung" aria-describedby="gameOverlayText">
+        <canvas id="gameCanvas" width="480" height="270" draggable="false"
+                aria-label="Dinosaurier-Sprungspiel mit Kakteen, Sternen und fliegenden Hindernissen"></canvas>
+        <div class="game-overlay" id="gameOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="gameOverlayTitle"></strong>
+            <span id="gameOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="dinoLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <p class="game-help">Sammle Sterne über den Kakteen. Bei fliegenden Dinos bleibst du besser am Boden!</p>
+      <button class="secondary-btn" id="gameAgainBtn" style="display:none;">Nochmal spielen (0 übrig)</button>
+
+    </div>
+
+    <!-- FLAPPY REWARD GAME SCREEN -->
+    <div class="screen" id="screen-flappy">
+      <div class="game-toolbar"><button class="secondary-btn" id="flappyHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#home"/></svg></button><h1>Flattervogel <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#bird"/></svg></h1><button class="game-pause-btn" id="flappyPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="flappyFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+
+      <p class="subtitle">Flieg durch die Lücken!</p>
+
+
+      <div class="game-hud">
+        <span id="flappyTime">3:00</span>
+        <span id="flappyAttempts">Versuch: 1/3</span>
+        <span id="flappyScore">Punkte: 0</span>
+        <span id="flappyBest">Rekord: 0</span>
+      </div>
+      <div class="game-wrap" id="flappyWrap" tabindex="0" role="group" aria-label="Spielfeld für Flattervogel" aria-describedby="flappyOverlayText">
+        <canvas id="flappyCanvas" width="480" height="360" draggable="false"
+                aria-label="Flattervogel-Spiel mit Röhren"></canvas>
+        <div class="game-overlay" id="flappyOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="flappyOverlayTitle"></strong>
+            <span id="flappyOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="flappyLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <p class="game-help">Tippe<span class="keyboard-hint">, klicke oder drücke die Leertaste</span>, damit der Vogel flattert.</p>
+      <button class="secondary-btn" id="flappyAgainBtn" style="display:none;">Nochmal spielen (0 übrig)</button>
+
+    </div>
+
+    <!-- TOWER REWARD GAME SCREEN -->
+    <div class="screen" id="screen-tower">
+      <div class="game-toolbar"><button class="secondary-btn" id="towerHomeBtn">Spiel beenden <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#home"/></svg></button><h1>Turmbauer <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#tower"/></svg></h1><button class="game-pause-btn" id="towerPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="towerFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+
+      <p class="subtitle">Staple den höchsten Turm!</p>
+
+
+      <div class="game-hud">
+        <span id="towerTime">3:00</span>
+        <span id="towerAttempts">Versuch: 1/3</span>
+        <span id="towerScore">Punkte: 0</span>
+        <span id="towerBest">Rekord: 0</span>
+      </div>
+      <div class="game-wrap" id="towerWrap" tabindex="0" role="group" aria-label="Spielfeld für Turmbauer" aria-describedby="towerOverlayText">
+        <canvas id="towerCanvas" width="480" height="480" draggable="false"
+                aria-label="Turmbauspiel mit beweglichen Bausteinen"></canvas>
+        <div class="game-overlay" id="towerOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="towerOverlayTitle"></strong>
+            <span id="towerOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="towerLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <p class="game-help">Tippe im richtigen Moment. Perfekte Treffer behalten die volle Breite!</p>
+      <button class="secondary-btn" id="towerAgainBtn" style="display:none;">Nochmal spielen (0 übrig)</button>
+
+    </div>
+
+    <div class="screen" id="screen-gravity">
+      <div class="game-toolbar"><button class="secondary-btn" id="gravityHomeBtn">Spiel beenden</button><h1>Gravity Run <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#gravity"/></svg></h1><button class="game-pause-btn" id="gravityPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="gravityFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+
+      <p class="subtitle">Wechsle die Schwerkraft und meistere die Strecke!</p>
+
+
+      <div class="game-hud"><span id="gravityTime">3:00</span><span id="gravityAttempts">Versuch: 1/3</span><span id="gravityScore">Punkte: 0</span><span id="gravityBest">Rekord: 0</span><span id="gravityLevel">Stufe: 1/6</span><span id="gravityCoins">Münzen: 0</span></div>
+      <div class="game-wrap" id="gravityWrap" tabindex="0" role="button" aria-label="Tippen wechselt die Schwerkraft">
+        <canvas id="gravityCanvas" width="640" height="360" draggable="false" aria-label="Gravity Run: automatisch laufende Figur mit Hindernissen und Lücken"></canvas>
+        <div class="game-overlay" id="gravityOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="gravityOverlayTitle"></strong>
+            <span id="gravityOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="gravityLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <p class="game-help">Tippe zum Wechseln. Erst mit Boden unter den Füßen kannst du erneut wechseln. Münzen: +20 Punkte. Schild: 10 s Superman-Schutz.</p>
+      <button class="secondary-btn" id="gravityAgainBtn" style="display:none">Nochmal spielen</button>
+
+    </div>
+
+    <div class="screen" id="screen-brick">
+      <div class="game-toolbar"><button class="secondary-btn" id="brickHomeBtn">Spiel beenden</button><h1>Bricks</h1><button class="game-pause-btn" id="brickPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="brickFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <p class="subtitle">Lass den Ball fliegen und räume alle Steine ab!</p>
+
+
+      <div class="game-hud"><span id="brickTime">5:00</span><span id="brickAttempts">Versuch: 1/3</span><span id="brickScore">Punkte: 0</span><span id="brickBest">Rekord: 0</span></div>
+      <div class="game-wrap" id="brickWrap" tabindex="0" aria-label="Bricks Spielfeld">
+        <canvas id="brickCanvas" width="480" height="480" draggable="false" aria-label="Bricks"></canvas>
+        <div class="game-overlay" id="brickOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="brickOverlayTitle"></strong>
+            <span id="brickOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="brickLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+
+      <p class="game-help">Ziehe den Finger nach links und rechts: Der Schläger folgt direkt. ↔ macht ihn breiter, 3 bringt Mehrfachbälle.</p>
+      <button class="secondary-btn" id="brickAgainBtn" style="display:none">Nochmal spielen</button>
+
+    </div>
+
+    <div class="screen" id="screen-snake">
+      <div class="game-toolbar"><button class="secondary-btn" id="snakeHomeBtn">Spiel beenden</button><h1>Cleo</h1><button class="game-pause-btn" id="snakePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="snakeFullscreenBtn" aria-label="Bildschirmfüllende Spielansicht umschalten">Vollbild</button></div>
+      <p class="subtitle">Sammle Futter mit deiner Regenbogenraupe. Am Rand geht es auf der anderen Seite weiter.</p>
+
+
+      <div class="game-hud"><span id="snakeTime">3:00</span><span id="snakeAttempts">Versuch: 1/3</span><span id="snakeScore">Punkte: 0</span><span id="snakeBest">Rekord: 0</span></div>
+      <div class="game-wrap" id="snakeWrap" tabindex="0" aria-label="Cleo Spielfeld">
+        <canvas id="snakeCanvas" width="480" height="480" draggable="false" aria-label="Cleo: Futter sammeln und Bomben ausweichen"></canvas>
+        <div class="game-overlay" id="snakeOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="snakeOverlayTitle"></strong>
+            <span id="snakeOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="snakeLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <div class="snake-controls" aria-label="Cleo-Steuerung"><button id="snakeUpBtn" aria-label="Nach oben"><span>↑</span></button><button id="snakeLeftBtn" aria-label="Nach links"><span>←</span></button><button id="snakeDownBtn" aria-label="Nach unten"><span>↓</span></button><button id="snakeRightBtn" aria-label="Nach rechts"><span>→</span></button></div>
+      <p class="game-help">Wische in die gewünschte Richtung oder nutze die vier Richtungstasten.<span class="keyboard-hint"> Am Rechner funktionieren die Pfeiltasten.</span></p>
+      <button class="secondary-btn" id="snakeAgainBtn" style="display:none">Nochmal spielen</button>
+
+    </div>
+
+    <div class="screen" id="screen-snow">
+      <div class="game-toolbar"><button class="secondary-btn" id="snowHomeBtn">Spiel beenden</button><h1>Schneefahrt</h1><button class="game-pause-btn" id="snowPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="snowFullscreenBtn">Vollbild</button></div>
+      <p class="subtitle">Steile Abfahrten, Girlanden-Grinds und Verfolgungsjagden!</p>
+
+
+      <div class="game-hud"><span id="snowTime">3:00</span><span id="snowAttempts">Versuch: 1/3</span><span id="snowScore">Punkte: 0</span><span id="snowBest">Rekord: 0</span></div>
+      <div class="game-wrap" id="snowWrap" tabindex="0" aria-label="Schneefahrt Spielfeld">
+        <canvas id="snowCanvas" width="640" height="360" aria-label="Snowboard-Spiel mit Bergen, Münzen und Saltos"></canvas>
+        <div class="game-overlay" id="snowOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="snowOverlayTitle"></strong>
+            <span id="snowOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="snowLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <p class="game-help">Tippe zum Springen. Halte im Flug für einen Rückwärtssalto und lasse rechtzeitig los. Lande mit dem Board nach unten! Gelandete Backflips erhöhen dein Tempo. Ab 150 % zertrümmerst du Steine. Halte bei der Verfolgung durch: Nach mindestens 20 Sekunden stürzt der Verfolger an der nächsten Schlucht ab.</p>
+      <button class="secondary-btn" id="snowAgainBtn" style="display:none">Nochmal spielen</button>
+    </div>
+
+
+    <div class="screen" id="screen-runner">
+      <div class="game-toolbar"><button class="secondary-btn" id="runnerHomeBtn">Spiel beenden</button><h1>Metro Run</h1><button class="game-pause-btn" id="runnerPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="runnerFullscreenBtn">Vollbild</button></div>
+      <div class="game-hud"><span id="runnerTime">3:00</span><span id="runnerAttempts">Versuch: 1/3</span><span id="runnerScore">Punkte: 0</span><span id="runnerBest">Rekord: 0</span></div>
+      <div class="game-wrap" id="runnerWrap" tabindex="0" aria-label="Metro Run: Wischen in vier Richtungen">
+        <canvas id="runnerCanvas" width="480" height="720" aria-label="Dreispurige Stadtstrecke mit Zügen, Schranken und Münzen"></canvas>
+        <div class="game-overlay" id="runnerOverlay" role="status" aria-live="polite" hidden>
+          <div class="game-message-card" tabindex="-1">
+            <strong id="runnerOverlayTitle"></strong>
+            <span id="runnerOverlayText"></span>
+            <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="runnerLeaders"></ol></section>
+          </div>
+        </div>
+      </div>
+      <div class="runner-controls" aria-label="Metro Run Steuerung"><button id="runnerleftBtn" aria-label="Spur nach links">←</button><button id="runnerjumpBtn" aria-label="Springen">↑<small>Springen</small></button><button id="runnerslideBtn" aria-label="Rutschen">↓<small>Rutschen</small></button><button id="runnerrightBtn" aria-label="Spur nach rechts">→</button></div>
+      <button class="secondary-btn" id="runnerAgainBtn" style="display:none">Nochmal spielen</button>
+    </div>
+
+<div class="screen classic-game" id="screen-doodle">
+ <div class="game-toolbar"><button class="secondary-btn" id="doodleHomeBtn">Spiel beenden</button><h1>Wolkenhüpfer</h1><button class="game-pause-btn" id="doodlePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="doodleFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="doodleTime">3:00</span><span id="doodleAttempts">Versuch: 1/3</span><span id="doodleScore">Punkte: 0</span><span id="doodleBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="doodleWrap" tabindex="0" aria-label="Wolkenhüpfer Spielfeld"><canvas id="doodleCanvas" width="480" height="640" aria-label="Wolkenhüpfer"></canvas>
+  <div class="game-overlay" id="doodleOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="doodleOverlayTitle"></strong>
+      <span id="doodleOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="doodleLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls " aria-label="Wolkenhüpfer Steuerung"><button type="button" data-action="left" id="doodleleftBtn" aria-label="Links">←</button><button type="button" data-action="right" id="doodlerightBtn" aria-label="Rechts">→</button></div><button class="secondary-btn" id="doodleAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-tiles">
+ <div class="game-toolbar"><button class="secondary-btn" id="tilesHomeBtn">Spiel beenden</button><h1>2048</h1><button class="game-pause-btn" id="tilesPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="tilesFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="tilesTime">3:00</span><span id="tilesAttempts">Versuch: 1/3</span><span id="tilesScore">Punkte: 0</span><span id="tilesBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="tilesWrap" tabindex="0" aria-label="2048 Spielfeld"><canvas id="tilesCanvas" width="480" height="640" aria-label="2048"></canvas>
+  <div class="game-overlay" id="tilesOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="tilesOverlayTitle"></strong>
+      <span id="tilesOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="tilesLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls direction-pad" aria-label="2048 Steuerung"><button type="button" data-action="up" id="tilesupBtn" aria-label="Hoch">↑</button><button type="button" data-action="left" id="tilesleftBtn" aria-label="Links">←</button><button type="button" data-action="down" id="tilesdownBtn" aria-label="Runter">↓</button><button type="button" data-action="right" id="tilesrightBtn" aria-label="Rechts">→</button></div><button class="secondary-btn" id="tilesAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-maze">
+ <div class="game-toolbar"><button class="secondary-btn" id="mazeHomeBtn">Spiel beenden</button><h1>Käsejagd</h1><button class="game-pause-btn" id="mazePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="mazeFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="mazeTime">3:00</span><span id="mazeAttempts">Versuch: 1/3</span><span id="mazeScore">Punkte: 0</span><span id="mazeBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="mazeWrap" tabindex="0" aria-label="Käsejagd Spielfeld"><canvas id="mazeCanvas" width="480" height="640" aria-label="Käsejagd"></canvas>
+  <div class="game-overlay" id="mazeOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="mazeOverlayTitle"></strong>
+      <span id="mazeOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="mazeLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls direction-pad" aria-label="Käsejagd Steuerung"><button type="button" data-action="up" id="mazeupBtn" aria-label="Hoch">↑</button><button type="button" data-action="left" id="mazeleftBtn" aria-label="Links">←</button><button type="button" data-action="down" id="mazedownBtn" aria-label="Runter">↓</button><button type="button" data-action="right" id="mazerightBtn" aria-label="Rechts">→</button></div><button class="secondary-btn" id="mazeAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-asteroid">
+ <div class="game-toolbar"><button class="secondary-btn" id="asteroidHomeBtn">Spiel beenden</button><h1>Meteorflug</h1><button class="game-pause-btn" id="asteroidPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="asteroidFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="asteroidTime">3:00</span><span id="asteroidAttempts">Versuch: 1/3</span><span id="asteroidScore">Punkte: 0</span><span id="asteroidBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="asteroidWrap" tabindex="0" aria-label="Meteorflug Spielfeld"><canvas id="asteroidCanvas" width="480" height="640" aria-label="Meteorflug"></canvas>
+  <div class="game-overlay" id="asteroidOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="asteroidOverlayTitle"></strong>
+      <span id="asteroidOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="asteroidLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls " aria-label="Meteorflug Steuerung"><button type="button" data-action="left" id="asteroidleftBtn" aria-label="Links">←<small>Links</small></button><button type="button" data-action="up" id="asteroidupBtn" aria-label="Schub">↑<small>Schub</small></button><button type="button" data-action="fire" id="asteroidfireBtn" aria-label="Feuer">✦<small>Feuer</small></button><button type="button" data-action="right" id="asteroidrightBtn" aria-label="Rechts">→<small>Rechts</small></button></div><button class="secondary-btn" id="asteroidAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-golf">
+ <div class="game-toolbar"><button class="secondary-btn" id="golfHomeBtn">Spiel beenden</button><h1>Mini-Golf</h1><button class="game-pause-btn" id="golfPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="golfFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="golfTime">3:00</span><span id="golfAttempts">Versuch: 1/3</span><span id="golfScore">Punkte: 0</span><span id="golfBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="golfWrap" tabindex="0" aria-label="Mini-Golf Spielfeld"><canvas id="golfCanvas" width="480" height="640" aria-label="Mini-Golf"></canvas>
+  <div class="game-overlay" id="golfOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="golfOverlayTitle"></strong>
+      <span id="golfOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="golfLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls " aria-label="Mini-Golf Steuerung"><button type="button" data-action="left" id="golfleftBtn" aria-label="Links zielen">↶<small>Links zielen</small></button><button type="button" data-action="right" id="golfrightBtn" aria-label="Rechts zielen">↷<small>Rechts zielen</small></button><button type="button" data-action="fire" id="golffireBtn" aria-label="Schlagen">●<small>Schlagen</small></button></div><button class="secondary-btn" id="golfAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-grab">
+ <div class="game-toolbar"><button class="secondary-btn" id="grabHomeBtn">Spiel beenden</button><h1>Schatzgreifer</h1><button class="game-pause-btn" id="grabPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="grabFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="grabTime">3:00</span><span id="grabAttempts">Fänge: 0</span><span id="grabScore">Punkte: 0</span><span id="grabBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="grabWrap" tabindex="0" aria-label="Schatzgreifer Spielfeld"><canvas id="grabCanvas" width="480" height="640" aria-label="Schatzgreifer"></canvas>
+  <div class="game-overlay" id="grabOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="grabOverlayTitle"></strong>
+      <span id="grabOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="grabLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls " aria-label="Schatzgreifer Steuerung"><button type="button" data-action="fire" id="grabfireBtn" aria-label="Greifen">↓<small>Greifen</small></button></div><button class="secondary-btn" id="grabAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-merge">
+ <div class="game-toolbar"><button class="secondary-btn" id="mergeHomeBtn">Spiel beenden</button><h1>Kugel-Merge</h1><button class="game-pause-btn" id="mergePauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="mergeFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="mergeTime">3:00</span><span id="mergeAttempts">Versuch: 1/3</span><span id="mergeScore">Punkte: 0</span><span id="mergeBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="mergeWrap" tabindex="0" aria-label="Kugel-Merge Spielfeld"><canvas id="mergeCanvas" width="480" height="640" aria-label="Kugel-Merge"></canvas>
+  <div class="game-overlay" id="mergeOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="mergeOverlayTitle"></strong>
+      <span id="mergeOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="mergeLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls" aria-label="Kugel-Merge Steuerung"><button type="button" data-action="left" id="mergeleftBtn" aria-label="Links">←<small>Links</small></button><button type="button" data-action="fire" id="mergefireBtn" aria-label="Abwurf">↓<small>Abwurf</small></button><button type="button" data-action="right" id="mergerightBtn" aria-label="Rechts">→<small>Rechts</small></button></div><button class="secondary-btn" id="mergeAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-harbor">
+ <div class="game-toolbar"><button class="secondary-btn" id="harborHomeBtn">Spiel beenden</button><h1>Blockhafen</h1><button class="game-pause-btn" id="harborPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="harborFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="harborTime">3:00</span><span id="harborAttempts">Versuch: 1/3</span><span id="harborScore">Punkte: 0</span><span id="harborBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="harborWrap" tabindex="0" aria-label="Blockhafen Spielfeld"><canvas id="harborCanvas" width="480" height="640" aria-label="Blockhafen"></canvas>
+  <div class="game-overlay" id="harborOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="harborOverlayTitle"></strong>
+      <span id="harborOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="harborLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls" aria-label="Blockhafen Steuerung"><button type="button" data-action="next" id="harbornextBtn" aria-label="Fracht">⇄<small>Fracht</small></button><button type="button" data-action="rotate" id="harborrotateBtn" aria-label="Drehen">↻<small>Drehen</small></button></div><button class="secondary-btn" id="harborAgainBtn" style="display:none">Nochmal spielen</button></div>
+<div class="screen classic-game" id="screen-pinball">
+ <div class="game-toolbar"><button class="secondary-btn" id="pinballHomeBtn">Spiel beenden</button><h1>Taschen-Flipper</h1><button class="game-pause-btn" id="pinballPauseBtn" aria-label="Spiel pausieren">Ⅱ</button><button class="secondary-btn fullscreen-btn" id="pinballFullscreenBtn">Vollbild</button></div>
+ <div class="game-hud"><span id="pinballTime">3:00</span><span id="pinballAttempts">Versuch: 1/3</span><span id="pinballScore">Punkte: 0</span><span id="pinballBest">Rekord: 0</span></div>
+ <div class="game-wrap" id="pinballWrap" tabindex="0" aria-label="Taschen-Flipper Spielfeld"><canvas id="pinballCanvas" width="480" height="640" aria-label="Taschen-Flipper"></canvas>
+  <div class="game-overlay" id="pinballOverlay" role="status" aria-live="polite" hidden>
+    <div class="game-message-card" tabindex="-1">
+      <strong id="pinballOverlayTitle"></strong>
+      <div class="pin-tables" id="pinballTables" role="group" aria-label="Tisch wählen"><button type="button" id="pinTableorbitBtn" aria-pressed="true">Orbit-Express</button><button type="button" id="pinTablefairBtn" aria-pressed="false">Jahrmarkt</button><button type="button" id="pinTableclockBtn" aria-pressed="false">Uhrturm</button><button type="button" id="pinTabledeepBtn" aria-pressed="false">Tiefsee</button></div>
+      <span id="pinballOverlayText"></span>
+      <section class="arcade-leaderboard" aria-label="Bestenliste"><h2>Bestenliste · Top 5</h2><ol class="arcade-leaders" id="pinballLeaders"></ol></section>
+    </div>
+  </div>
+ </div>
+ <div class="classic-controls " aria-label="Taschen-Flipper Steuerung"><button type="button" data-action="left" id="pinballleftBtn" aria-label="Links">↖<small>Links</small></button><button type="button" data-action="right" id="pinballrightBtn" aria-label="Rechts">↗<small>Rechts</small></button></div><button class="secondary-btn" id="pinballAgainBtn" style="display:none">Nochmal spielen</button></div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="playerOverlay">
+  <div class="modal player-modal" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <button class="close-x" id="playerClose" aria-label="Profilgestaltung schließen" type="button">×</button>
+    <h2 id="playerTitle">Das bist du!</h2><p class="hint">Gestalte deinen eigenen Lernbegleiter.</p>
+    <form id="playerForm"><div class="player-layout"><div class="avatar-stage" id="avatarPreview" aria-label="Dein Avatar"></div><div class="avatar-settings" id="avatarSettings">
+    <div class="field"><label for="playerName">Dein Name</label><input id="playerName" type="text" maxlength="80" autocomplete="nickname" placeholder="Wie heißt du?" required></div>
+    <p class="hint" id="avatarClothesHint" hidden>Ein Kostüm ist aktiv. Wähle „Alltagskleidung“, um deine Ober- und Unterteile zu sehen.</p><div id="avatarFields"></div></div></div><p id="playerError" class="feedback bad" role="status"></p>
+    <div class="player-actions"><button class="primary-btn" type="submit" id="savePlayerBtn">Das bin ich!</button><button class="secondary-btn" type="button" id="cancelPlayerBtn">Abbrechen</button></div></form>
+  </div>
+</div>
+
+<div class="modal-overlay game-time-overlay" id="gameTimeOverlay" role="presentation">
+  <div class="modal game-time-dialog" role="dialog" aria-modal="true" aria-labelledby="gameTimeTitle" aria-describedby="gameTimeText">
+    <h2 id="gameTimeTitle">Zeit geschafft!</h2><p id="gameTimeText"></p>
+    <button id="continueTimedGameBtn" class="primary-btn" type="button">Hier weiterspielen · 1 Kontingent</button>
+    <button id="restartTimedGameBtn" class="secondary-btn" type="button">Neuer Durchlauf · 1 Kontingent</button>
+    <button id="endTimedGameBtn" class="secondary-btn" type="button">Beenden</button>
+  </div>
+</div>
+
+<!-- PROFILE SWITCH MODAL -->
+<div class="modal-overlay" id="profileOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Mein Profil" style="text-align:center;">
+    <button class="close-x" id="profileClose" aria-label="Profilwahl schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#close"/></svg></button>
+    <h2>Wer übt gerade?</h2>
+    <div id="profileList"></div><button class="secondary-btn" id="openSyncBtn" type="button">Geräte synchronisieren</button><button class="primary-btn" id="editPlayerBtn" type="button">Name und Avatar gestalten</button>
+  </div>
+</div>
+
+<nav class="app-navigation" id="appNavigation" aria-label="Hauptnavigation">
+<button id="navLearn" type="button" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#book"/></svg><span>Lernen</span></button>
+<button id="navGames" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#game"/></svg><span id="navGamesLabel">Spiele</span></button>
+<button id="navStatistics" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg?v=ml-5#statistics"/></svg><span>Statistik</span></button>
+</nav>
+<!-- PIN LOCK MODAL -->
+<div class="modal-overlay" id="pinOverlay">
+  <div class="modal pin-modal" role="dialog" aria-modal="true" aria-label="Admin entsperren">
+    <button class="close-x" id="pinClose" aria-label="PIN-Eingabe schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#close"/></svg></button>
+    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#lock"/></svg> Admin</h2>
+    <p class="hint" style="margin-bottom:18px;">Bitte PIN eingeben, um Einstellungen zu ändern.</p>
+    <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+           id="pinInput" class="pin-input" placeholder="••••" autocomplete="off" autofocus>
+    <div class="pin-error" id="pinError"></div>
+    <button class="primary-btn" id="pinSubmit" style="margin-top:18px;">Entsperren</button>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="adminOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <button class="close-x" id="closeAdmin" aria-label="Admin schließen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#close"/></svg></button>
+    <h2 id="adminTitle">Admin <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#settings"/></svg></h2>
+    <div class="admin-tabs" role="tablist" aria-label="Bereiche im Admin-Dashboard">
+      <button class="admin-tab" id="adminTabOverview" role="tab" aria-selected="true" aria-controls="adminPanelOverview">Übersicht</button>
+      <button class="admin-tab" id="adminTabLearning" role="tab" aria-selected="false" aria-controls="adminPanelLearning" tabindex="-1">Lernen</button>
+      <button class="admin-tab" id="adminTabManage" role="tab" aria-selected="false" aria-controls="adminPanelManage" tabindex="-1">Verwaltung</button>
+    </div>
+    <section class="admin-tab-panel active" id="adminPanelOverview" role="tabpanel" aria-labelledby="adminTabOverview">
+      <div class="field"><label>Lernübersicht</label><div class="learning-summary" id="learningSummary"></div><div id="historySummary"></div></div>
+      <div class="field"><label>Braucht Aufmerksamkeit</label><div class="trouble-list" id="troubleList"></div></div>
+      <div class="field"><label>Fortschritt je Thema</label><div id="topicProgressAdmin"></div></div>
+      <div class="fact-detail" id="wordDetail">Tippe auf eine Frage, um den Lernstand zu sehen.</div>
+    </section>
+    <section class="admin-tab-panel" id="adminPanelLearning" role="tabpanel" aria-labelledby="adminTabLearning" hidden>
+      <p class="hint">Name und Avatar änderst du direkt über das Profil-Symbol.</p>
+      <div class="field"><label for="accentTheme">Akzentfarbe</label><select id="accentTheme"><option value="purple">Lila</option><option value="blue">Blau</option><option value="green">Grün</option><option value="orange">Orange</option><option value="pink">Rosa</option></select></div>
+      <div class="field"><label>Aktive Themen</label><div class="unit-choice-grid" id="topicChoices"></div></div>
+      <div class="field"><label for="tasksPerDay">Fragen pro Runde</label><input id="tasksPerDay" type="number" min="1" max="30" value="10"></div>
+      <div class="field"><label for="newFactsPerRound">Neue Fragen pro Runde</label><input id="newFactsPerRound" type="number" min="1" max="15" value="5"><p class="hint">So viele neue Fragen haben feste Plätze neben fälligen Wiederholungen. Falsche Antworten kommen in derselben Runde noch bis zu zweimal.</p></div>
+      <div class="field"><label for="rewardEvery">Lernminuten pro Belohnungsspiel (ein Spiel dauert 3 Minuten)</label><input id="rewardEvery" type="number" min="1" max="100" value="10"></div>
+      <div class="field"><label class="check-label"><input id="caseSensitive" type="checkbox" checked> Groß-/Kleinschreibung streng prüfen</label><p class="hint">Leerzeichen außen und Satzzeichen am Ende werden ausgeglichen.</p></div>
+      <div class="field"><label class="check-label"><input id="soundToggle" type="checkbox" checked> Soundeffekte <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#volume"/></svg></label></div>
+      <button class="primary-btn" id="saveAdmin">Änderungen speichern</button><p class="hint" id="settingsMessage" role="status"></p>
+    </section>
+    <section class="admin-tab-panel" id="adminPanelManage" role="tabpanel" aria-labelledby="adminTabManage" hidden>
+      <div class="field"><label>Profile</label><div id="adminProfileList"></div><div class="profile-add"><input id="newProfileName" type="text" maxlength="80" placeholder="Name des Kindes" aria-label="Name des neuen Profils"><button class="secondary-btn" id="addProfileBtn">+ Hinzufügen</button></div></div>
+      <div class="field"><label for="newPin">PIN ändern (4 Ziffern)</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Leer = PIN behalten"><button class="secondary-btn" id="savePinBtn">PIN speichern</button><p class="hint">Der Startcode ist 6969. Die PIN schützt die Bedienung auf diesem Gerät.</p></div>
+      <div class="field"><label>Datensicherung</label><div class="modal-actions"><button class="secondary-btn" id="exportBtn">Exportieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#download"/></svg></button><button class="secondary-btn" id="importBtn">Importieren <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="icons.svg?v=ml-5#upload"/></svg></button></div><input type="file" id="importFile" accept=".json,application/json" hidden><p class="hint">Sichert alle Profile, Lernstände, Einstellungen und Spielrekorde.</p><p class="backup-reminder" id="backupReminder"></p></div>
+      <button class="danger-btn" id="resetProgress">Lernfortschritt dieses Profils zurücksetzen</button>
+    </section>
+  </div>
+</div>
+<div class="storage-notice" id="storageNotice" role="alert" hidden></div>
+<script src="arcade/records.js?v=ml-5"></script>
+<script src="arcade/chicken-shooter.js?v=ml-5"></script>
+<script src="arcade/frog-punch.js?v=ml-5"></script>
+<script src="content.js?v=ml-5"></script>
+<script src="notes.js?v=ml-5"></script>
+<script src="sound.js?v=ml-5"></script>
+<script src="art.js?v=ml-5"></script>
+<script src="views.js?v=ml-5"></script>
+<script src="trainer.js?v=ml-5"></script>
+<script src="arcade/arcade-extra.js?v=ml-5"></script>
+<script src="sync.js?v=ml-5"></script>
+<script src="arcade/kiosk.js?v=ml-5"></script>
+<script src="arcade/kiosk-art.js?v=ml-5"></script>
+<script src="arcade/runtime.js?v=ml-5"></script>
+<script src="app.js?v=ml-5"></script>
+</body></html>

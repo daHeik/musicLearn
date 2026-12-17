@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+# Private school photos: never commit, never ship.
+Bilder/
+# Local databases, release archives and secrets.
+*.sqlite3*
+*.tar.gz
+.env*
+LOKAL.md

@@ -1,0 +1,5 @@
+Klavieraufnahmen C4, Ds4, Fs4, A4, C5: "Salamander Grand Piano" von Alexander Holm.
+Lizenz: Creative Commons Attribution 3.0 Unported, https://creativecommons.org/licenses/by/3.0/
+Original: https://github.com/sfzinstruments/SalamanderGrandPiano
+Verkleinerte MP3-Fassung aus dem Tone.js-Projekt: https://tonejs.github.io/audio/salamander/
+Unverändert übernommen; die App spielt Nachbartöne durch geändertes Abspieltempo.

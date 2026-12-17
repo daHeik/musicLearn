@@ -1,0 +1,198 @@
+/* Music additions on top of the Vocabulator look (styles.css). */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:8px 0 14px;}
+.topic-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:2px solid transparent;border-top:8px solid var(--topic);border-radius:16px;padding:10px 12px;cursor:pointer;min-height:132px;box-shadow:0 1px 4px #00000012;}
+.topic-tile:hover,.topic-tile:focus-visible{border-color:var(--topic);}
+.topic-icon{font-size:2rem;line-height:1.1;}
+.topic-tile strong{font-size:.95rem;line-height:1.25;}
+.topic-tile small{color:var(--ink-soft);font-size:.74rem;line-height:1.3;}
+.topic-tile progress{margin-top:auto;}
+progress{width:100%;height:9px;accent-color:var(--topic,var(--bg-1));}
+.mode-cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:16px 0;}
+.mode-card{display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--theme-border);border-radius:20px;padding:20px 12px;cursor:pointer;}
+.mode-card span{font-size:2.6rem;}
+.mode-card strong{font-size:1.2rem;}
+.mode-card small{color:var(--ink-soft);}
+.scope-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;margin:12px 0;}
+
+/* Lessons */
+.lesson-body{display:flex;flex-direction:column;gap:14px;margin-bottom:16px;}
+.score-figure{margin:0;background:var(--card);border-radius:18px;padding:12px;text-align:center;}
+.score-figure .keyboard{margin-top:4px;}
+.score-figure figcaption{font-weight:700;margin-bottom:8px;}
+.fact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;}
+.fact-card{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;background:var(--card);background:color-mix(in srgb,var(--card) 18%,#fff);border-radius:16px;border-left:10px solid var(--card);padding:12px;text-align:left;--card:#e4e2fb;}
+.fact-card>div{flex:1;min-width:150px;}
+.fact-card p{margin:4px 0 0;line-height:1.4;}
+.fact-icon{font-size:2rem;line-height:1;}
+.mnemonic,.rhyme{display:flex;gap:12px;align-items:center;background:#fff6cc;border:2px dashed #e0b400;border-radius:16px;padding:12px 14px;text-align:left;color:#3a3200;}
+.mnemonic span,.rhyme span{font-size:1.8rem;}
+.mnemonic p,.rhyme p{margin:0;font-weight:600;line-height:1.45;white-space:pre-line;}
+.rhyme p{font-size:1.15rem;}
+/* Notation. Paper stays white in every theme, the ink is dark. */
+.picture-box{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;}
+.score,.symbol-row{background:#fff;border-radius:12px;}
+.score{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.score.single{max-width:170px;max-height:30vh;}
+.score.hairpin{max-width:320px;}
+.score.staff{max-width:560px;}
+.score.bar{max-width:620px;}
+.score.tree{max-width:620px;}
+.lesson-body .score.staff{max-width:520px;}
+.fact-card .score.staff{max-width:260px;}
+.fact-card .picture-box{align-items:flex-start;flex-basis:100%;}
+/* Four notes to choose from. */
+.note-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;}
+.note-card{background:#fff;border:3px solid var(--theme-border);border-radius:16px;padding:4px;cursor:pointer;}
+.note-card:disabled{cursor:default;opacity:1;}
+.note-card.good{border-color:#12843b;background:#d4f7ec;}
+.note-card.bad{border-color:#c0271f;background:#fde4dc;}
+.note-card .score{background:transparent;max-height:none;pointer-events:none;}
+.symbol-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;width:100%;padding:8px;box-sizing:border-box;}
+.symbol{font:inherit;background:#fff;border:3px solid var(--theme-border);border-radius:14px;min-height:92px;padding:6px;cursor:pointer;color:#1f2430;}
+.symbol .art{width:100%;height:70px;}
+.symbol:disabled{cursor:default;opacity:1;}
+.symbol.good{border-color:#12843b;background:#d4f7ec;}
+.symbol.bad{border-color:#c0271f;background:#fde4dc;}
+.play-btn{font:inherit;font-weight:700;color:#fff;background:var(--bg-1);border:0;border-radius:999px;min-height:46px;padding:8px 24px;cursor:pointer;}
+.note-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0;}
+.note-key{display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;font-weight:650;color:var(--ink);background:var(--card);border:3px solid var(--theme-border);border-radius:14px;padding:6px 2px;cursor:pointer;}
+.note-key .art{width:44px;height:52px;background:#fff;border-radius:8px;}
+.note-key:disabled{opacity:.35;cursor:default;}
+
+/* Piano keys: 13 white keys, black ones drawn on top of the gaps. */
+.keyboard{display:flex;width:100%;gap:2px;background:#23252f;border-radius:12px;padding:6px 4px 4px;box-sizing:border-box;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.piano-key{position:relative;flex:1 1 0;min-width:0;height:128px;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font:inherit;font-size:.78rem;font-weight:700;color:#1f2430;background:#fff;border:0;border-radius:0 0 7px 7px;cursor:pointer;}
+.piano-key:active{background:#ffe79a;}
+.piano-key:disabled{cursor:default;opacity:1;color:#1f2430;}
+.piano-key.with-black::after{content:'';position:absolute;top:0;right:-32%;width:64%;height:58%;background:#23252f;border-radius:0 0 5px 5px;z-index:1;pointer-events:none;}
+.keyboard+button{margin-top:10px;}
+
+/* Questions */
+#screen-question .question-source{border-left:6px solid var(--topic,var(--bg-1));padding-left:8px;text-align:left;}
+.question-picture{background:var(--card);border-radius:16px;padding:8px;margin-bottom:12px;}
+.question-picture .score{max-height:36vh;}
+.question-picture .note-card .score{max-height:24vh;}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0;}
+.choice{position:relative;font:inherit;font-weight:650;font-size:1.05rem;color:var(--ink);background:var(--card);border:3px solid var(--theme-border);border-radius:14px;min-height:56px;padding:10px;cursor:pointer;overflow-wrap:anywhere;}
+.choice:disabled{opacity:1;color:var(--ink);cursor:default;}
+.choice.picked{border-color:var(--bg-1);background:var(--theme-soft);}
+.choice[data-number]:not([data-number=""])::before{content:attr(data-number);position:absolute;top:-10px;left:-8px;width:26px;height:26px;line-height:26px;border-radius:50%;background:var(--bg-1);color:#fff;font-size:.85rem;}
+.choice.right{border-color:#12843b;background:#d4f7ec;}
+.choice.right::after{content:" ✓";}
+.choice.wrong{border-color:#c0271f;background:#fde4dc;}
+.choice.wrong::after{content:" ✗";}
+#answerArea .answer-label{display:block;text-align:left;margin:8px 0 4px;}
+#answerArea .answer-input.right{border-color:#12843b;background:#d4f7ec;}
+#answerArea .answer-input.wrong{border-color:#c0271f;background:#fde4dc;}
+#answerArea .primary-btn{margin-top:12px;}
+.feedback.good{color:#0d7a43;font-weight:700;font-size:1.3rem;}
+.feedback.bad{color:#b3331f;font-weight:700;font-size:1.3rem;}
+.answer-correction .mnemonic{margin-top:10px;}
+.solution{font-weight:700;}
+
+/* Coloured spelling correction */
+.spelling{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0;text-align:left;}
+.spell-line{display:flex;align-items:baseline;gap:10px;margin:4px 0;flex-wrap:wrap;}
+.spell-caption{width:4.6em;flex:none;font-size:.85rem;color:var(--ink-soft);}
+.spell-word{font:700 1.45rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;}
+.ch{display:inline-block;min-width:.62em;text-align:center;border-bottom:3px solid transparent;}
+.spell-word .ch-wrong{background:#ffd0c9;color:#a3150c;border-bottom-color:#c0271f;}
+.spell-word .ch-extra{background:#ffd0c9;color:#a3150c;text-decoration:line-through;border-bottom-color:#c0271f;}
+.spell-word .ch-missing{background:#ffe3a8;color:#7a4a00;border-bottom-color:#e08a00;}
+.spell-word .ch-case{background:#ecd9ff;color:#5b21a6;border-bottom-color:#7c3aed;}
+
+.topic-stat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(70px,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 10px;margin-bottom:6px;text-align:left;font-size:.88rem;}
+.test-score{font-size:2rem;font-weight:800;margin:10px 0;}
+.test-errors .tip-card{text-align:left;margin-bottom:8px;}
+@media(max-width:520px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.spell-word{font-size:1.2rem;}.topic-stat{grid-template-columns:1fr auto;}.topic-stat progress{grid-column:1/-1;grid-row:2;}}
+@media(max-height:800px){
+  #screen-question .question{font-size:clamp(1.2rem,2.6vw,1.55rem);margin:8px 0;}
+  #screen-question .progress-dots{margin-bottom:6px;}
+  .question-picture .score{max-height:30vh;}
+  .choice{min-height:48px;}
+}
+.choice-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));}
+.choice{hyphens:auto;overflow-wrap:break-word;}
+.topic-tile strong{hyphens:auto;overflow-wrap:break-word;}
+
+
+/* Result screens: keep the buttons clearly apart. */
+#screen-done button,#screen-test-result button{margin-top:16px;}
+
+/* Answered: a tap anywhere continues (cursor makes iOS treat the screen as tappable). */
+#screen-question.answered{cursor:pointer;}
+#screen-question .choice:disabled{pointer-events:none;}
+#screen-question.locked #nextQuestionBtn{opacity:.45;}
+.tap-hint{margin:6px 0 0;font-size:.8rem;color:var(--ink-soft);text-align:center;}
+#nextQuestionBtn{position:sticky;bottom:6px;z-index:3;}
+#answerForm.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-items:end;}
+#answerForm.many .primary-btn{grid-column:1/-1;}
+
+/* Tablets (iPad mini upright and sideways): use the room so that nothing has to be scrolled. */
+@media (min-width:700px){
+  #screen-question .progress-dots{margin:0 0 4px;}
+  #screen-question .question{font-size:1.5rem;margin:6px 0 10px;}
+  #screen-question .feedback{min-height:0;margin:8px 0 6px;}
+  #answerArea .hint{margin:0 0 6px;}
+  #answerArea .answer-input{min-height:46px;padding:9px 12px;}
+  .choice{min-height:50px;}
+}
+@media (min-width:700px) and (orientation:portrait){
+  .question-picture .score{max-height:36vh;}
+.question-picture .note-card .score{max-height:24vh;}
+}
+@media (min-width:900px) and (orientation:landscape){
+  #screen-question.active{max-width:1100px;}
+  #answerForm.many{grid-template-columns:repeat(3,minmax(0,1fr));}
+  #answerArea .answer-label{margin:4px 0 2px;font-size:.85rem;}
+  #screen-question.has-picture .q-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;}
+  #screen-question.has-picture .question-picture{margin:0;position:sticky;top:0;}
+  #screen-question.has-picture .question-picture .score{max-height:calc(var(--app-height) - 260px);}
+  #screen-question.has-picture .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;}
+}
+
+/* Once answered, many input fields shrink so the correction and the button stay in view. */
+#screen-question.answered #answerForm.many .answer-label{display:none;}
+#screen-question.answered #answerForm.many .answer-input{min-height:34px;padding:4px 8px;font-size:.95rem;margin-bottom:6px;}
+#nextQuestionBtn{box-shadow:0 0 0 6px var(--app-surface);}
+
+/* Own drawings instead of emoji. */
+.art{display:inline-block;width:1em;height:1em;flex:none;vertical-align:middle;overflow:hidden;}
+.art-inline{width:1.25em;height:1.25em;vertical-align:-.28em;}
+.topic-icon{display:block;font-size:3.1rem;line-height:1;}
+.fact-icon{font-size:2.9rem;}
+.fact-icon .art{display:block;}
+.mode-card span{font-size:3.6rem;line-height:1;}
+.mnemonic span,.rhyme span{font-size:2.6rem;line-height:1;flex:none;}
+.nest-head .art{width:1.5em;height:1.5em;vertical-align:-.4em;}
+.stars .art{width:1.4em;height:1.4em;vertical-align:-.3em;}
+
+/* Question screen: the question stays put, only what is below it scrolls. The top bar holds
+   nothing but the back button, so it gives its height to the task and the button moves into the
+   row of the progress dots. */
+body.focused-view:has(#screen-question.active){grid-template-rows:minmax(0,1fr);}
+body.focused-view:has(#screen-question.active) .app-bar{position:fixed;top:0;left:0;z-index:30;padding:calc(6px + var(--safe-top)) 0 0 var(--page-left);}
+body.focused-view:has(#screen-question.active) #app{grid-row:1;padding-top:var(--safe-top);}
+#screen-question.active{overflow:hidden;padding:6px 12px 0;gap:6px;}
+#screen-question.active>*{flex:none;}
+#screen-question .progress-dots{display:flex;justify-content:center;align-items:center;align-content:center;min-height:44px;margin:0;padding:0 52px;}
+#screen-question .question{margin:2px 0 4px;}
+#screen-question.active>.q-layout{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 10px calc(12px + var(--safe-bottom));}
+@media (min-width:900px) and (orientation:landscape){
+  /* Picture and answers side by side: the picture stays, the answers scroll alone. */
+  #screen-question.active.has-picture>.q-layout{grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden;padding:4px 0 0;}
+  #screen-question.has-picture .question-picture{position:static;min-height:0;max-height:calc(100% - 12px - var(--safe-bottom));overflow-y:auto;display:flex;align-self:start;margin:0;}
+  #screen-question.has-picture .q-side{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 10px calc(12px + var(--safe-bottom));}
+}
+/* Little height, as with the keyboard open. */
+body.short-view #screen-question .question-source{display:none;}
+body.short-view #screen-question .question{font-size:1.15rem;line-height:1.25;margin:0;}
+body.short-view #screen-question.active>.q-layout{padding-top:4px;}
+/* Answered: the choices have done their job and make room for the correction. */
+#screen-question.answered #answerArea .hint{display:none;}
+#screen-question.answered .choice{min-height:40px;padding:6px 10px;}
+#screen-question.answered .choice-grid{gap:8px;margin:0 0 4px;}
+
+/* No free games: the snack bar pays no prize in this app. */
+#kioskPrize{display:none;}
+#screen-question.has-picture .question-picture .note-card .score{max-height:24vh;}

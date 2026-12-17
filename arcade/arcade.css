@@ -1,0 +1,142 @@
+/* Shared game shell of the arcade core. Loaded after the app's own styles in every app.
+   Reference: iPhone 16/17 (393x852 and 402x874 points). Edit only in arcade-core/src, then run sync.py. */
+
+/* ---------- Shell: the game owns the whole screen, including the area around the Dynamic Island ---------- */
+.game-immersive.active {
+  --g-bg:#0e1830;--g-ink:#f5f8ff;--g-soft:#b4c2dc;--g-chip:rgba(255,255,255,.11);--g-key:rgba(255,255,255,.13);--g-key-down:rgba(255,255,255,.34);
+  --game-toolbar-top:max(8px,var(--safe-top));
+  color:var(--g-ink);gap:8px;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;
+}
+.game-immersive.active,:is(#screen-frog,#screen-chicken,#screen-kiosk).game-immersive.active {background:var(--g-bg);}
+#screen-brick.game-immersive.active {--g-bg:#0a1a2a;}
+#screen-brick.game-immersive.active:has([data-season=christmas]) {--g-bg:#2c1a10;}
+#screen-snake.game-immersive.active {--g-bg:#12352a;}
+#screen-gravity.game-immersive.active {--g-bg:#0c1a26;}
+#screen-gravity.game-immersive.active:has([data-season=christmas]) {--g-bg:#24140b;}
+#screen-tiles.game-immersive.active:has([data-season=christmas]) {--g-bg:#2a0d14;}
+#screen-maze.game-immersive.active:has([data-season=christmas]) {--g-bg:#1f100a;}
+#screen-merge.game-immersive.active:has([data-season=christmas]) {--g-bg:#2c1a10;}
+#screen-golf.game-immersive.active {--g-bg:#0d2a24;}
+#screen-golf.game-immersive.active:has([data-season=christmas]) {--g-bg:#111f3d;}
+#screen-frog.game-immersive.active {--g-bg:#234637;}
+#screen-chicken.game-immersive.active {--g-bg:#2b4a43;}
+#screen-kiosk.game-immersive.active {--g-bg:#4a2645;}
+
+.game-immersive .game-toolbar h1,#screen-kiosk.game-immersive .game-toolbar h1,#screen-frog.game-immersive .game-toolbar h1 {color:var(--g-ink);font-size:1.12rem;font-weight:700;letter-spacing:-.01em;text-align:center;}
+.game-immersive .game-toolbar {grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;}
+.game-immersive .game-toolbar:has(.fullscreen-btn:not([hidden])) {grid-template-columns:44px minmax(0,1fr) 44px 44px;}
+.game-immersive .game-toolbar button {color:var(--g-ink);border-radius:50%;background:var(--g-chip);justify-content:center;touch-action:manipulation;transition:transform .12s ease-out,background-color .12s;}
+.game-immersive .game-toolbar button:active {transform:scale(.92);background:var(--g-key-down);}
+.game-immersive .game-toolbar .fullscreen-btn[hidden] {display:none;}
+.game-immersive .game-toolbar .secondary-btn[id$="HomeBtn"] {justify-content:center;}
+.game-immersive .secondary-btn[id$="HomeBtn"]::after {line-height:1;transform:translate(-1px,-2px);}
+.game-immersive :is(button,[tabindex]):focus-visible {outline:3px solid #ffd27a;outline-offset:2px;}
+
+/* Time and points are what children look for: large and always in the same place. */
+.game-immersive.active .game-hud {color:var(--g-soft);font-size:.8rem;gap:6px;flex-wrap:nowrap;align-items:center;justify-content:center;}
+.game-immersive.active .game-hud span {padding:5px 11px;border-radius:999px;background:var(--g-chip);white-space:nowrap;line-height:1.25;}
+.game-immersive.active .game-hud :is([id$="Time"],[id$="Score"]) {color:var(--g-ink);font-size:1rem;font-weight:750;}
+.game-immersive.active .game-hud [id$="Best"] {display:none;}
+#screen-game.game-immersive.active .game-hud,#screen-gravity.game-immersive.active .game-hud {display:flex;flex-wrap:wrap;gap:5px 6px;}
+:is(#screen-game,#screen-gravity).game-immersive.active .game-hud :is(#gameLevel,#gameStars,#gameCombo,#gravityLevel,#gravityCoins) {padding:2px 8px;background:none;}
+#screen-chicken.game-immersive #chickenReloadBtn {background:#ffe0a0;color:#3d2c08;font-size:.9rem;font-weight:700;min-height:44px;padding:6px 14px;border-radius:999px;}
+
+/* Edge to edge: no grey letterbox, no frame. */
+.game-immersive .game-wrap {background:var(--g-bg);border-radius:0;}
+.game-immersive .game-wrap canvas {touch-action:none;}
+
+/* ---------- Controls: at least 56 px high, dark glass, visible press ---------- */
+.game-immersive :is(.classic-controls,.runner-controls) button,
+.game-immersive .snake-controls button {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-height:58px;padding:4px 6px;border-radius:18px;background:var(--g-key);color:var(--g-ink);font-size:1.5rem;line-height:1;
+  touch-action:none;transition:transform .09s ease-out,background-color .09s;
+}
+.game-immersive :is(.classic-controls,.runner-controls,.snake-controls) button:active {background:var(--g-key-down);transform:scale(.95);}
+.game-immersive :is(.classic-controls,.runner-controls) small {font-size:.78rem;font-weight:600;color:var(--g-soft);}
+/* One cross for Cleo, 2048 and Käsejagd. */
+.game-immersive :is(.direction-pad,.snake-controls) {display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(2,58px);gap:6px;width:auto;height:auto;align-self:center;margin:0;}
+#screen-snake.game-immersive .snake-controls button {position:static;inset:auto;width:auto;height:auto;clip-path:none;border:0;padding:4px;justify-content:center;align-items:center;}
+.game-immersive .snake-controls button::before {content:none;}
+#snakeUpBtn {grid-area:1/2;}#snakeLeftBtn {grid-area:2/1;}#snakeDownBtn {grid-area:2/2;}#snakeRightBtn {grid-area:2/3;}
+
+/* ---------- Cards ---------- */
+.game-immersive .game-overlay {background:rgba(6,11,26,.42);padding:16px;}
+.game-immersive .game-message-card {width:100%;max-width:370px;max-height:100%;overflow:auto;padding:20px 20px 18px;border:0;border-radius:24px;background:#fffdf8;color:#1c2740;box-shadow:0 18px 50px rgba(0,0,0,.42);text-align:center;}
+.game-immersive .game-overlay .game-message-card strong[id$="Title"] {font-size:1.5rem;line-height:1.2;letter-spacing:-.01em;color:#1c2740;}
+.game-immersive .game-overlay .game-message-card span {font-size:1rem;line-height:1.42;color:#47536c;}
+#screen-pinball.game-immersive .game-overlay .game-message-card span,#screen-grab.game-immersive .game-overlay .game-message-card span {font-size:1rem;line-height:1.42;}
+.game-immersive .game-overlay .game-message-card .help-rest {display:none;}
+.game-immersive .game-overlay .game-message-card .help-open .help-rest {display:block;margin-top:8px;}
+.game-immersive .game-overlay .game-message-card .help-lead {margin:0;}
+.game-more-btn {display:block;min-height:44px;margin:4px auto 0;padding:8px 16px;border:0;border-radius:999px;background:#e8edf7;color:#24406e;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;touch-action:manipulation;}
+.game-more-btn::after {content:'Alle Regeln zeigen';}
+.help-open .game-more-btn {display:none;}
+/* Empty places say nothing: the list appears with the first result. */
+.game-immersive .arcade-leaders .is-empty {display:none;}
+.game-immersive .arcade-leaderboard:has(.arcade-leaders>.is-empty:first-child),.game-immersive [data-between] .arcade-leaderboard {display:none;}
+.game-immersive .arcade-leaders {font-size:.95rem;gap:4px;}
+.game-immersive .arcade-leaders li {padding:5px 12px;border-radius:10px;background:#eef1f7;color:#34415c;}
+.game-immersive .arcade-leaders li.frog-current {background:#ffedb4;color:#805315;}
+.game-immersive .arcade-leaderboard h2 {font-size:.75rem;letter-spacing:.06em;color:#5c6880;margin-top:12px;}
+.game-immersive .frog-leaderboard:has(.is-empty:first-child) {display:none;}
+.game-immersive .frog-leaderboard h2 {color:var(--g-soft);font-size:.72rem;letter-spacing:.06em;}
+.game-immersive .frog-hint {color:var(--g-soft);font-size:.82rem;}
+.game-immersive .frog-panel {backdrop-filter:none;-webkit-backdrop-filter:none;}
+.game-immersive .frog-panel p {font-size:1rem;line-height:1.45;}
+.game-immersive .frog-panel-eyebrow {font-size:.75rem;letter-spacing:.06em;}
+.game-immersive .secondary-btn[id$="AgainBtn"] {min-height:52px;padding:12px 26px;border-radius:999px;background:#ffd27a;color:#3b2703;font-size:1.05rem;font-weight:750;}
+
+/* ---------- Pause: the whole field is the resume button ---------- */
+.game-immersive.is-paused .game-wrap,#screen-frog.is-paused .frog-scene,#screen-chicken.is-paused .chicken-scene,#screen-kiosk.is-paused .kiosk-scene {pointer-events:auto;cursor:pointer;}
+.game-immersive.is-paused .game-wrap::after,
+#screen-frog.game-immersive.is-paused .frog-scene::after,
+#screen-chicken.game-immersive.is-paused .chicken-scene::after,
+#screen-kiosk.game-immersive.is-paused .kiosk-scene::after {
+  content:'▶\A Pause\A Tippe zum Weiterspielen';white-space:pre;text-align:center;line-height:1.7;
+  background:rgba(8,14,32,.78);color:#fff;font-size:1.25rem;font-weight:700;
+}
+
+/* ---------- Phone held upright ---------- */
+@media (orientation:portrait) and (max-width:600px) {
+  .game-immersive.active {padding-left:0;padding-right:0;padding-bottom:max(10px,var(--safe-bottom));}
+  .game-immersive:has(.game-wrap).active:not(:has(.classic-controls,.runner-controls,.snake-controls)) {padding-bottom:0;}
+  .game-immersive :is(.game-toolbar,.classic-controls,.runner-controls,.frog-leaderboard,.frog-hint) {padding-left:12px;padding-right:12px;box-sizing:border-box;}
+  :is(#screen-frog,#screen-chicken,#screen-kiosk).game-immersive.active {padding-left:8px;padding-right:8px;}
+  :is(#screen-frog,#screen-chicken,#screen-kiosk).game-immersive .game-toolbar {padding-left:4px;padding-right:4px;}
+  .game-immersive .secondary-btn[id$="AgainBtn"] {margin-bottom:max(10px,var(--safe-bottom));}
+  .game-immersive:has(.classic-controls,.runner-controls,.snake-controls) .secondary-btn[id$="AgainBtn"] {margin-bottom:0;}
+  /* Pinball keeps its own full-screen layout. */
+  #screen-pinball.game-immersive.active {padding:0;}
+  #screen-pinball.game-immersive .game-toolbar {padding:0 8px;}
+  #screen-pinball.game-immersive.active .game-hud {left:60px;right:60px;}
+  #screen-pinball.game-immersive .classic-controls button {flex-basis:104px;height:72px;}
+}
+
+/* ---------- Phone held sideways: bar and points share one row, the field gets the rest ---------- */
+@media (orientation:landscape) and (max-height:500px) {
+  .game-immersive.active {gap:4px;padding-bottom:max(6px,calc(var(--safe-bottom) - 8px));}
+  #screen-game.game-immersive.active .game-hud :is(#gameLevel,#gameCombo) {display:none;}
+  .game-immersive .game-message-card {max-width:440px;padding:12px 18px;}
+  .game-immersive .game-overlay {padding:6px;}
+  .game-immersive .game-overlay .game-message-card strong[id$="Title"] {font-size:1.2rem;}
+  .game-immersive .game-overlay .game-message-card span,#screen-pinball.game-immersive .game-overlay .game-message-card span,#screen-grab.game-immersive .game-overlay .game-message-card span {font-size:.9rem;line-height:1.35;}
+  :is(#screen-game,#screen-flappy,#screen-tower,#screen-gravity,#screen-brick,#screen-snow,#screen-asteroid,#screen-snake,#screen-tiles,#screen-maze).game-immersive .game-toolbar h1 {visibility:hidden;}
+  :is(#screen-game,#screen-flappy,#screen-tower,#screen-gravity,#screen-brick,#screen-snow,#screen-asteroid,#screen-snake,#screen-tiles,#screen-maze).game-immersive.active .game-hud {position:absolute;z-index:2;top:var(--game-toolbar-top);left:calc(60px + var(--safe-left));right:calc(108px + var(--safe-right));width:auto;height:44px;flex-wrap:nowrap;pointer-events:none;}
+  .game-immersive :is(.direction-pad,.snake-controls) {grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,58px);}
+  :is(#screen-snake,#screen-tiles,#screen-maze).game-immersive.active {grid-template-columns:minmax(0,1fr) 176px;grid-template-rows:44px minmax(0,1fr) auto;}
+  :is(#screen-snake,#screen-tiles,#screen-maze).game-immersive .game-wrap {grid-row:2;grid-column:1;}
+  :is(#screen-snake,#screen-tiles,#screen-maze).game-immersive :is(.snake-controls,.direction-pad) {grid-row:2;grid-column:2;width:auto;height:auto;}
+  .game-immersive :is(.classic-controls,.runner-controls) button {min-height:60px;}
+}
+@media (prefers-reduced-motion:reduce) {.game-immersive button {transition:none!important;}}
+/* Without results there is no list column beside the pond. */
+@media (orientation:landscape) and (max-height:599px) {#screen-frog.game-immersive.active:has(.is-empty:first-child) {grid-template-columns:minmax(0,1fr);}}
+/* Dialogs over a game are light cards of the app, not part of the dark shell. */
+.game-immersive .game-time-dialog {color:var(--ink,#17203a);margin:auto;}
+/* Narrow phones: the pinball figures stay in one line beside the buttons. */
+@media (orientation:portrait) and (max-width:389px) {
+  #screen-pinball.game-immersive.active .game-hud {left:54px;right:54px;gap:4px;flex-wrap:nowrap;}
+  #screen-pinball.game-immersive.active .game-hud span {padding-left:7px;padding-right:7px;font-size:.8rem;white-space:nowrap;}
+}

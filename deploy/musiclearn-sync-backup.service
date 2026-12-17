@@ -1,0 +1,12 @@
+[Unit]
+Description=Back up Musik sync database
+[Service]
+Type=oneshot
+User=musiclearn-sync
+Group=musiclearn-sync
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/musiclearn-sync/backup_sync.py --database /var/lib/musiclearn-sync/sync.sqlite3 --directory /var/lib/musiclearn-sync/backups
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/musiclearn-sync
