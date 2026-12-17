@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Stand | Version 5 (`ml-5`): Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
+| Stand | Version 6 (`ml-6`): Noten- und Pausennamen auch in Kurzform; Quellen und Lizenzen, eigenständige Spiele „Käsejagd“, „Wolkenhüpfer“ und „Meteorflug“ |
 | Letzte Änderung | 17.12.2026 |
 | Betrieb | GitHub Pages (<https://daheik.github.io/musicLearn/>, ohne Geräte-Abgleich) oder Webserver im Heimnetz unter `/musiclearn/` |
 
@@ -42,6 +42,9 @@ Darüber hinaus ergänzt (nicht auf diesen Seiten): Notenlesen im Violinschlüss
 2. Auf der Startseite ein Thema antippen: **1. Lernen**, **2. Auswählen** oder **3. Schreiben**.
 3. Höraufgaben: **▶ Anhören** so oft antippen wie nötig. Vorher die Lautstärke aufdrehen.
 4. Rhythmus-Aufgaben zählen mit vier Klicks vor.
+
+Bei Noten- und Pausennamen genügt die Kurzform („halb“, „Halbe“, „1/2“, „halbe Note“), Groß- und Kleinschreibung
+ist dort egal.
 
 Eine Runde hat höchstens so viele Fragen wie eingestellt (Standard 10). Gleich formulierte Fragen kommen darin
 höchstens zweimal vor (beim Notenlesen, Klavier, Notenwörtern und Takte-Füllen viermal); hat ein Thema wenig

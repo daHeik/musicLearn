@@ -239,6 +239,28 @@
      them: two, or four where the repetition is the exercise (reading notes, filling bars). */
   questions.forEach(function(q){q.perRound=q.kind==='fill'||q.topic==='lesen'||q.topic==='klavier'||q.topic==='woerter'?4:2;});
 
+  /* A note or rest may be named in short: "halb", "Halbe", "halbe Note", "1/2" … all count,
+     and upper or lower case does not matter for these names. */
+  var SHORT={w:['ganz','ganze','ganzen','1/1'],h:['halb','halbe','halben','1/2'],q:['viertel','1/4'],e:['achtel','1/8']};
+  function shortForms(id,kind){
+    var list=[];
+    SHORT[id].forEach(function(stem){
+      // "ganz" and "halb" join as "Ganzpause" and "Halbenote", "Viertel" as "Viertelnote".
+      list.push(stem,stem+' '+kind,stem+'-'+kind,stem+kind);
+    });
+    list.slice().forEach(function(form){list.push('eine '+form,'ein '+form);});
+    return list;
+  }
+  questions.forEach(function(q){
+    if(q.kind!=='text')return;
+    VALUES.forEach(function(v){
+      var kind=q.answer===v.name?'note':q.answer===v.rest?'pause':null;
+      if(!kind)return;
+      q.alt=(q.alt||[]).concat(shortForms(v.id,kind));
+      q.anyCase=true;
+    });
+  });
+
   var byId={};
   questions.forEach(function(q){if(byId[q.id])throw new Error('Doppelte Fragen-ID '+q.id);byId[q.id]=q;});
   var api={TOPICS:TOPICS,QUESTIONS:questions,byId:byId,VALUES:VALUES,DYNAMICS:DYNAMICS,PITCHES:PITCHES,LETTERS:LETTERS,LINE_RHYME:LINE_RHYME,SPACE_RHYME:SPACE_RHYME,pitchName:pitchName};

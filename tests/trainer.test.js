@@ -128,3 +128,17 @@ console.log('trainer ok');
   var short=C.profile();C.start(short,{topic:'woerter'},'2027-03-01');assert.equal(short.today.queue.length,4);
   console.log('round length ok');
 })();
+
+// Note and rest names are accepted in short and in any case; a different value stays wrong.
+(function(){
+  var C=require('../trainer.js'),CT=require('../content.js'),assert=require('node:assert/strict');
+  var right=function(id,value){return C.grade(CT.byId[id],[value],true).correct;};
+  ['halb','Halb','halbe','Halbe','halbe Note','Halbe Note','halbe note','HALBE NOTE','Halbenote','eine halbe','1/2',' Halbe. '].forEach(function(v){assert(right('takte-fehlt-ein-h2',v),v);});
+  ['ganz','Ganze','ganze Note','Viertel','viertelnote','halbe Pause'].forEach(function(v){assert(!right('takte-fehlt-ein-h2',v),v);});
+  ['Viertel','viertel Note','eine Viertelnote','1/4'].forEach(function(v){assert(right('takte-fehlt-ein-q',v),v);});
+  ['achtel','Achtelnote'].forEach(function(v){assert(right('takte-fehlt-ein-e',v),v);});
+  ['Ganz','ganze Pause','Ganzpause'].forEach(function(v){assert(right('pausen-name-w',v),v);});
+  assert(!right('pausen-name-w','ganze Note'));
+  assert.equal(C.grade(CT.byId['takte-fehlt-ein-h2'],['Viertel'],true).rows[0].solution,'halbe Note');
+  console.log('short note names ok');
+})();

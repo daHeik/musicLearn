@@ -132,6 +132,7 @@
       return {correct:correct,rows:rows,open:open};
     }
     var accepted=q.kind==='order'?q.answers:[[q.answer].concat(q.alt||[])];
+    if(q.anyCase)caseSensitive=false;
     accepted.forEach(function(group,i){
       var value=values[i]||'',ok=matches(value,group,caseSensitive),row={value:value,correct:ok,solution:group[0]};
       // Letters are only marked for a real spelling attempt, not for a different answer.
